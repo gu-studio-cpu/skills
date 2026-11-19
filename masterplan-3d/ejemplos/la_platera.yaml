@@ -1,0 +1,194 @@
+# masterplan-3d · desarrollado por Gu Studio · https://www.gu.studio
+# La Platera (PAM-LE.7 (97), Málaga) · ejemplo completo de proyecto.yaml
+# Cada cifra lleva su fuente (clave de «fuentes»). Lo que no consta se marca PENDIENTE.
+
+proyecto:
+  nombre: La Platera
+  codigo: PAM-LE.7 (97)
+  municipio: Málaga
+  slug: platera
+  fecha: 2026-11-15
+  crs: 25830
+
+fuentes:
+  noticia:
+    medio: Diario Sur
+    titulo: La operación urbanística para 400 viviendas entre El Candado y La Araña se demora
+    autor: Jesús Hinojosa
+    fecha: 2026-06-23
+    url: https://www.diariosur.es/malaga-capital/operacion-urbanistica-400-viviendas-candado-arana-retraso-20260622002005-nt.html
+    nota: "De pago: solo se lee el arranque."
+  plan_parcial:
+    titulo: Innovación del Plan Parcial de Ordenación del sector PAM-LE.7 (97) La Platera, Texto Refundido julio 2024
+    expediente: PL 62/2011, Gerencia Municipal de Urbanismo de Málaga
+    url: https://urbanismo.malaga.eu/anuncios-de-planeamiento/planificacion/planes-parciales/detalle-del-anuncio/APROBACION-DEFINITIVA-DE-LA-MODIFICACION-DEL-PLAN-PARCIAL-DEL-SECTOR-DE-ACTUACION-PAM-LE.7-LA-PLATERA/
+  pgou:
+    titulo: PGOU de Málaga 2011, ficha del ámbito PAM-LE.7 (97) La Platera
+    url: "https://www.malaga.eu/recursos/urbanismo/pgou_ap2/pgou_ad1/Documento%20C.%20Normativa,%20ordenanzas%20y%20fichas/3.%20Fichas%20de%20ambitos%20de%20planeamiento%20de%20desarrollo%20y%20gestion/Planeamiento%20Aprobado/4.%20PAM%201997/PAM-LE.7%20(97).pdf"
+  siu:
+    titulo: Sistema de Información Urbana (Ministerio de Vivienda), ámbito 29067PAMLE797
+    url: https://mapas.fomento.gob.es/arcgis/rest/services/SIU/%C3%81mbitos_o_Sectores/MapServer/0
+
+sector:
+  superficie_m2: {valor: 401731.98, fuente: plan_parcial, nota_corta: suelo del sector, sin el cauce}
+  viviendas: {valor: 406, fuente: plan_parcial, nota_corta: "376 adosadas y 30 aisladas, PB+1"}
+  edificabilidad_m2t: {valor: 52626.89, fuente: plan_parcial}
+  altura_maxima: {valor: "PB+1, 7 m", fuente: plan_parcial}
+
+urbanizacion:
+  coste_total_eur: {valor: 15162354.74, fuente: plan_parcial}
+  etiqueta: Estudio económico-financiero del Plan Parcial
+  partidas_eur:
+    viales_ordenacion: {nombre: Viales de la ordenación, valor: 6110809.76}
+    otras_infraestructuras: {nombre: "Depuradora, saneamiento, electricidad y bombeos", valor: 2419844.65}
+    reforestacion_areas_libres: {nombre: Reforestación de áreas libres, valor: 2197635.00}
+    vial_acceso_sur_zona_oeste: {nombre: Vial de acceso sur (zona oeste), valor: 1562337.50, destacar: true}
+    carga_peib_litoral_este: {nombre: Carga del Plan Especial de Infraestructuras, valor: 1105164.69}
+    rotonda_n340: {nombre: Rotonda sobre la N-340, valor: 1030856.64, destacar: true}
+    ordenacion_areas_libres: {nombre: Ordenación de áreas libres, valor: 735706.50}
+
+limite:
+  referencia: datos/brutos/siu_sector.geojson
+  usar: referencia
+
+plano:
+  pdf: datos/brutos/planos.pdf
+  pagina: 1
+  escala: 1500
+  fuente: plan_parcial
+  zona_mapa: [0, 0, 2150, 2500]
+  giro: libre
+  limite: {tipo: relleno, color: "#545454"}
+  etiquetas: '(RA|RU|VP|CO|V)[-.]\d|E-(Esc|Dep|Soc)\.?'
+  etiquetas_reemplazos: {".": "-"}
+  tramas:
+    - {color: "#a5dd6e", grosor: 0.27, uso: zona_verde}
+    - {color: "#b8a15c", grosor: 0.27, uso: unifamiliar_adosada}
+    - {color: "#dda56e", grosor: 0.27, uso: unifamiliar_aislada}
+    - {color: "#ffdf7f", grosor: 0.03, uso: equipamiento}
+    - {color: "#ff9f7f", grosor: 0.03, uso: comercial}
+    - {color: "#709500", grosor: 0.27, uso: zona_libre_privada}
+  tabla:  # [ordenanza, superficie m²s, techo m²t, viviendas] del cuadro de la hoja P.1.1
+    RU-1: [Unifamiliar aislada, 4267.18, 1680.00, 14]
+    RU-2: [Unifamiliar aislada, 5210.95, 1800.00, 16]
+    RA-1: [Unifamiliar adosada, 20033.09, 9831.40, 83]
+    RA-2: [Unifamiliar adosada, 16466.92, 7366.15, 62]
+    RA-3: [Unifamiliar adosada, 18504.92, 8277.80, 70]
+    RA-4: [Unifamiliar adosada, 15236.79, 11180.13, 94]
+    RA-5: [Unifamiliar adosada, 10797.96, 7923.10, 67]
+    VP-1: [Zona libre privada, 2939.77, 108.73, 0]
+    VP-2: [Zona libre privada, 5171.09, 191.27, 0]
+    CO-1: [Comercial, 1041.00, 728.70, 0]
+    CO-2: [Comercial, 3539.62, 3539.62, 0]
+    E-Esc: [Equipamiento escolar, 7116.27, 3913.96, 0]
+    E-Dep: [Equipamiento deportivo, 4246.74, 200.00, 0]
+    E-Soc: [Equipamiento social, 2379.64, 2136.00, 0]
+    V-1: [Área libre pública, 46314.30, null, 0]
+    V-2: [Área libre pública, 24523.55, null, 0]
+    V-3: [Área libre pública, 21842.89, null, 0]
+    V-4: [Área libre pública, 81112.98, null, 0]
+    V-5: [Área libre pública, 16953.22, null, 0]
+    V-6: [Área libre pública, 53182.28, null, 0]
+    V-7: [Área libre pública, 357.83, null, 0]
+  otros_m2: {viario: 39340.51, sistemas_tecnicos: 1152.48, dominio_publico_hidraulico: 30801.57}
+  afecciones:
+    limites:
+      - {color: "#007fff", clave: lim_dph, nombre: Dominio público hidráulico del arroyo Judío}
+      - {color: "#00b88a", clave: lim_servidumbre_cauce, nombre: Servidumbre del arroyo Judío}
+      - {color: "#003fff", clave: lim_inundable, nombre: Zona inundable del arroyo Judío}
+      - {color: "#00ffff", clave: lim_policia_cauce, nombre: Zona de policía del arroyo Judío}
+      - {color: "#008ab8", clave: ribera_mar, nombre: "Ribera del mar (O.M. 30-08-2023)"}
+      - {color: "#95704a", clave: deslinde_dpmt, nombre: Deslinde del dominio público marítimo-terrestre}
+      - {color: "#959500", clave: servidumbre_proteccion, nombre: Servidumbre de protección de Costas}
+      - {color: "#5c8ab8", clave: servidumbre_transito, nombre: "Servidumbre de tránsito de Costas, 6 m"}
+      - {color: "#7f00ff", clave: influencia_costas, nombre: "Zona de influencia de Costas, 500 m"}
+
+hojas_extra:
+  - clave: huellas
+    nombre: Huellas del plan (zona oeste)
+    pdf: datos/brutos/planos.pdf
+    pagina: 4
+    escala: 1000
+    zona_mapa: [0, 0, 2300, 2500]
+    limite: {color: "#545454"}
+    giro: norte
+    referencia_parte: oeste
+    metodo: rellenos
+    color: "#bfbfbf"
+    estilo: huella
+    color_visor: "#1f2937"
+
+escenarios:
+  - id: plan
+    nombre: Plan aprobado
+    nota: "Plan Parcial aprobado en 2024: 376 adosadas y 30 aisladas, PB+1. El umbral de vista se cambia en la sección Vistas."
+    tipologias:
+      unifamiliar_adosada: {tipo: filas_paralelas, fondo: 11, plantas: 2, tramo: 33, separacion: 6, retranqueo: 3}
+      unifamiliar_aislada: {tipo: casas, plantas: 2, retranqueo: 3}
+      comercial: {tipo: caja, plantas: 1, retranqueo: 4}
+    plantas_por_parcela: {CO-2: 2}
+  - id: bloques
+    nombre: En bloques
+    nota: "Hipótesis propia tras la noticia de 2026: mismo techo y viviendas; las adosadas pasan a bloques de PB+2. Las aisladas no cambian."
+    tipologias:
+      unifamiliar_adosada: {tipo: filas_paralelas, fondo: 14, plantas: 3, tramo: 40, separacion: 14, separaciones: [14, 22, 32], paso_extra_max: 90, retranqueo: 4}
+      unifamiliar_aislada: {tipo: casas, plantas: 2, retranqueo: 3}
+      comercial: {tipo: caja, plantas: 1, retranqueo: 4}
+    plantas_por_parcela: {CO-2: 2}
+
+clima:
+  anios: [2015, 2024]
+  viento_caliente: {nombre: terral, de_grados: 280, a_grados: 10, umbral_c: 30}
+
+comprobaciones:
+  - {id: ribera, tipo: distancia_linea, afeccion: ribera_mar, umbral_m: 500}
+  - {id: servidumbre, tipo: cruce_linea, afeccion: servidumbre_proteccion}
+  - {id: fabrica, tipo: distancia_punto, punto_wgs84: [36.71433, -4.32940]}
+
+visor:
+  titulo: La Platera en 3D
+  antetitulo: Encaje 3D · PAM-LE.7 (97) · Málaga
+  descripcion: "Encaje 3D del sector PAM-LE.7 (97) La Platera, Málaga: Plan Parcial aprobado y alternativa en bloques sobre el terreno, con vistas al mar y sol."
+  entradilla: "Las 406 viviendas del Plan Parcial aprobado en 2024 entre El Candado y La Araña, puestas sobre el terreno real. Y la alternativa en bloques de la que habla la noticia, con el mar y el sol que tendría cada parcela."
+  pie: "Encaje orientativo con datos públicos a 15 de noviembre de 2026. No sustituye al Plan Parcial ni a su modificación en curso."
+  parcela_inicial: RA-3
+  capa_zonificacion: Zonificación del Plan Parcial
+  capa_afecciones: Afecciones de costas y arroyo
+  texto_vistas: "En la mayor parte del suelo edificable se ve más de media bahía; las lomas del lado de la cementera y del golf la recortan en las parcelas del interior."
+  clima_titulo: Terral del noroeste y levante del sureste
+  clima_texto: "El noroeste es el terral: seco y, en verano, muy caliente."
+  afecciones_intro: "Costas, arroyo Judío, la cementera de La Araña y el patrimonio. Salen del plano P.1.1 del Plan Parcial, de la ficha del PGOU y del expediente. Las comprobaciones se hacen contra el encaje del escenario elegido."
+  afecciones:
+    - color: "#5c8ab8"
+      titulo: Costas
+      estado: [{tipo: pend, texto: Condiciona}]
+      texto: "El plano dibuja la ribera del mar y el deslinde aprobados en 2023, las servidumbres de tránsito (6 m) y de protección, y la zona de influencia de 500 m. En este escenario, {ribera_viviendas_dentro} de las {viviendas} viviendas quedan a menos de 500 m de la ribera; la más cercana, a {ribera_min_m} m. Volúmenes que pisan la servidumbre de protección: {servidumbre_cruces}; el más cercano queda a {servidumbre_min_m:1} m. El informe de Costas llegó fuera de plazo, en abril de 2024."
+    - color: "#007fff"
+      titulo: Arroyo Judío
+      estado: [{tipo: ok, texto: Cumple}]
+      texto: "El dominio público hidráulico y su servidumbre (30.802 m²) quedan fuera del suelo computable y del suelo edificable. El plano marca también la zona inundable y la de policía, de 100 m. El informe de Aguas fue favorable en enero de 2024."
+    - color: "#8a8f98"
+      titulo: Cementera de La Araña
+      estado: [{tipo: pend, texto: Vigilar}]
+      texto: "La fábrica está al este del sector. Las viviendas de este escenario quedan entre {fabrica_min_m} y {fabrica_max_m} m de su centro. La ficha del PGOU obliga a ajustar el Plan Parcial a la declaración ambiental de 2007 y a la autorización ambiental integrada de la fábrica."
+    - color: "#2b6fd6"
+      titulo: Tramitación
+      estado: [{tipo: ok, texto: Aprobado}]
+      texto: "Aprobación definitiva por el Pleno el 4 de noviembre de 2024. La noticia de junio de 2026 cuenta una nueva modificación para quitar adosados y pasar a bloques; no hay documento público de esa modificación."
+  cuadro_intro: "Superficies, techo y viviendas del plano P.1.1 «Zonificación y parcelario» del Plan Parcial (texto refundido de julio de 2024). Las cotas y pendientes salen del terreno actual. La última columna sale del encaje del escenario elegido y depende del mínimo de vistas."
+  coste_texto: "El Plan Parcial estima 15,16 M€ de cargas de urbanización. Más de la mitad son viales: la ordenación, una rotonda nueva sobre la N-340 y el vial de acceso sur de la zona oeste."
+  metodo:
+    - [La noticia, "Diario Sur, 23/06/2026: la operación de unas 400 viviendas entre El Candado y La Araña se demora porque la propiedad quiere quitar adosados y pasar a bloques."]
+    - [La investigación, "El ámbito es el PAM-LE.7 (97) «La Platera». Su Plan Parcial modificado se aprobó en noviembre de 2024 (expediente PL 62/2011). De ahí salen la ficha del PGOU, la memoria, 61 planos y el estudio económico-financiero."]
+    - [El plano, "El plano de zonificación es vectorial y sin coordenadas. Cada trama de color se convierte en polígono: las superficies cuadran con el cuadro con menos del 0,5 % de diferencia."]
+    - [La georreferencia, "El límite del sector se encaja sobre la delimitación del SIU, con {g.residuo_mediano_m:2} m de residuo mediano, escala {g.escala:3} y {g.giro_grados:1}° de giro. Control independiente: la ribera del mar del plano corre paralela a la costa del MDT del IGN, unos {g.costa_vs_mdt_mediana_m} m tierra adentro."]
+    - [El terreno, "MDT de 5 m y ortofoto PNOA del IGN: 8 × 8 km de contexto y el sector a 0,5 m por píxel."]
+    - [Los dos escenarios, "Plan aprobado: filas de adosados de PB+1 paralelas a cada parcela, como las dibuja el propio plan. Hipótesis en bloques: el mismo techo y las mismas viviendas de cada parcela, en bloques de PB+2."]
+    - [Vistas y sol, "Un rayo por grado hasta 16 km desde cada planta de cada volumen, y una malla de 4 m sobre el suelo de las parcelas a tres alturas, con el horizonte del relieve para las horas de sol."]
+    - [El clima, "Diez años de datos horarios (2015-2024) del reanálisis ERA5 en la celda del sector."]
+  limites:
+    - "Los volúmenes comprueban capacidad y vistas. No son un proyecto: ocupación, separaciones y alturas hay que contrastarlas con las ordenanzas del Plan Parcial."
+    - "El terreno es el actual (MDT del IGN). El Plan Parcial prevé movimientos de tierras grandes: 470.242 m³ de desmonte solo en el vial de acceso sur."
+    - "Las vistas y las horas de sol solo tienen en cuenta el relieve (MDT de 5 m), sin edificios ni arbolado. Las sombras en vivo del visor sí incluyen los volúmenes."
+    - "El clima sale de un reanálisis (ERA5) con celdas de varios kilómetros: sirve para el régimen de vientos y temperaturas, no para el microclima de cada ladera."
+    - "La hipótesis en bloques es nuestra: la modificación de 2026 no tiene documento público."

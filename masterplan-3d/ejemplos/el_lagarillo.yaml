@@ -1,0 +1,227 @@
+# masterplan-3d · desarrollado por Gu Studio · https://www.gu.studio
+proyecto:
+  nombre: El Lagarillo
+  codigo: PAM-LE.6 (97)
+  municipio: Málaga
+  slug: lagarillo
+  codigo_corto: PAM-LE.6
+  fecha: 2026-11-15
+  crs: 25830
+fuentes:
+  noticia:
+    medio: La Opinión de Málaga
+    titulo: La construcción de los chalés de lujo en el Lagarillo triplicará el tráfico en Pinares de San Antón
+    autor: Alfonso Vázquez
+    fecha: 2026-01-27
+    url: https://www.laopiniondemalaga.es/malaga/2026/01/27/construccion-chales-lujo-lagarillo-triplicara-126122095.html
+    nota: 'De pago. Datos usados: 285 chalés, equipamientos y una parcela hotelero-comercial; acceso solo por Pinares de San Antón.'
+  pgou:
+    titulo: PGOU de Málaga 2011, ficha del ámbito PAM-LE.6 (97), planeamiento incorporado Plan Parcial LE.8 «Lagarillo»
+    url: https://www.malaga.eu/recursos/urbanismo/pgou_ap2/pgou_ad1/Documento%20C.%20Normativa,%20ordenanzas%20y%20fichas/3.%20Fichas%20de%20ambitos%20de%20planeamiento%20de%20desarrollo%20y%20gestion/Planeamiento%20Aprobado/4.%20PAM%201997/PAM-LE.6%20(97).pdf
+  pgou_ficha_anterior:
+    titulo: PGOU de Málaga 2011, versión anterior de la ficha PAM-LE.6 (97) (Ie 0,182; 66.556,36 m²t)
+    url: https://www.malaga.eu/recursos/urbanismo/pgou_ap2/Documento%20C.%20Normativa,%20ordenanzas%20y%20fichas/3.%20Fichas%20de%20ambitos%20de%20planeamiento%20de%20desarrollo%20y%20gestion/Planeamiento%20Aprobado/4.%20PAM%201997/FICHA%20PAM%20LE.6%20(97).pdf
+  pgou_calificacion:
+    titulo: PGOU de Málaga 2011, plano P.2.1 Calificación, usos y sistemas, hoja 25/35, 1/5.000 (PDF raster)
+    url: https://www.malaga.eu/recursos/urbanismo/pgou_ap2/pgou_ad1/Documento%20B.%20Planos/2.%20Planos%20de%20Propuesta/P.2%20Ordenacion%20general/P.2.1/P_2_1_25.pdf
+  planeamiento:
+    titulo: 'Plan Parcial LE.8 «Lagarillo» (AD 21-12-2000; modificaciones AD 25-03-2004 y 29-04-2004) y modificación en curso con 285 viviendas:
+      PENDIENTE, sin documentos públicos'
+    expediente: PENDIENTE
+    url: PENDIENTE
+  siu:
+    titulo: Sistema de Información Urbana (Ministerio de Vivienda), ámbito 29067PAMLE697
+    url: https://mapas.fomento.gob.es/arcgis/rest/services/SIU/%C3%81mbitos_o_Sectores/MapServer/0
+sector:
+  superficie_m2:
+    valor: 365887.12
+    fuente: pgou
+    nota_corta: superficie del ámbito según la ficha
+  viviendas:
+    valor: 314
+    fuente: pgou
+    nota_corta: máximo de la ficha; la noticia habla de 285
+  edificabilidad_m2t:
+    valor: 62200.81
+    fuente: pgou
+  ordenanza:
+    valor: Unifamiliar aislada UAS-4 (orientativa)
+    fuente: pgou
+limite:
+  referencia: datos/brutos/siu_sector.geojson
+  usar: referencia
+plano:
+  tipo: imagen
+  pdf: datos/brutos/ficha_PAM-LE6_ad1.pdf
+  pagina: 0
+  fuente: pgou
+  imagen_limite: 1
+  imagen_zonas: 0
+  limite_rgb:
+    min:
+    - 180
+    - 0
+    - 170
+    max:
+    - 255
+    - 110
+    - 255
+  m_px:
+  - 0.5
+  - 6.0
+  zonas_rgb:
+  - uso: unifamiliar_aislada
+    id: UAS
+    min:
+    - 180
+    - 120
+    - 0
+    max:
+    - 240
+    - 190
+    - 110
+    cierre: 2
+    apertura: 1
+  - uso: zona_verde
+    id: V
+    min:
+    - 185
+    - 200
+    - 140
+    max:
+    - 240
+    - 245
+    - 210
+    cierre: 2
+    apertura: 1
+  - uso: zona_verde
+    id: SG
+    min:
+    - 150
+    - 180
+    - 10
+    max:
+    - 190
+    - 215
+    - 70
+    cierre: 2
+    apertura: 1
+  - uso: equipamiento
+    id: E
+    min:
+    - 180
+    - 0
+    - 170
+    max:
+    - 255
+    - 130
+    - 255
+    cierre: 2
+    apertura: 1
+  - uso: equipamiento
+    id: EY
+    min:
+    - 215
+    - 215
+    - 0
+    max:
+    - 255
+    - 255
+    - 140
+    cierre: 2
+    apertura: 1
+  reparto:
+    unifamiliar_aislada:
+      techo_m2t: 62200.81
+      viviendas: 314
+      ordenanza: UAS-4
+hojas_extra: []
+escenarios:
+- id: ficha
+  nombre: Ordenación de la ficha del PGOU
+  nota: Zonas leídas de la imagen «Ordenación pormenorizada completa» de la ficha; el techo (62.200,81 m²t) y las 314 viviendas máximas se reparten
+    por superficie. La noticia habla de 285 chalés en una modificación sin documento público.
+  tipologias:
+    unifamiliar_aislada:
+      tipo: casas
+      plantas: 2
+      retranqueo: 3
+vistas:
+  mar: auto
+  alcance_m: 16000
+clima:
+  anios:
+  - 2015
+  - 2024
+  viento_caliente:
+    nombre: terral
+    de_grados: 280
+    a_grados: 10
+    umbral_c: 30
+terreno:
+  alcance_m: 16000
+comprobaciones: []
+visor:
+  titulo: El Lagarillo en 3D
+  antetitulo: Encaje 3D · PAM-LE.6 (97) · Málaga
+  descripcion: 'El ámbito PAM-LE.6 (97) El Lagarillo (Málaga) sobre el terreno real, con su delimitación oficial, sol y clima. Sin zonificación:
+    el plano no es público.'
+  entradilla: El ámbito del Lagarillo, junto a Pinares de San Antón, con la ordenación de la ficha del PGOU sobre el terreno real. La noticia
+    habla de 285 chalés de lujo; la ficha permite 314 viviendas como máximo.
+  pie: Delimitación orientativa con datos públicos a 15 de noviembre de 2026. No sustituye al planeamiento.
+  capa_zonificacion: Delimitación del SIU
+  capa_afecciones: Afecciones
+  texto_vistas: ''
+  clima_texto: 'El noroeste es el terral: seco y, en verano, muy caliente.'
+  afecciones_intro: Lo que dice la ficha del PGOU. No hay plano de afecciones público para este ámbito.
+  afecciones:
+  - color: '#2b6fd6'
+    titulo: Tramitación
+    estado:
+    - tipo: pend
+      texto: Pendiente
+    texto: Plan Parcial LE.8 aprobado en 2000 y modificado en 2004. La ficha del PGOU de 2011 exige una nueva modificación. No hay documento público
+      de la modificación con 285 viviendas de la que habla la noticia.
+  - color: '#8a8f98'
+    titulo: Accesos y carreteras
+    estado:
+    - tipo: pend
+      texto: Condiciona
+    texto: La ficha obliga a urbanizar la ampliación del acceso por Pinares de San Antón y a pagar las cargas del Plan Especial de Infraestructuras
+      del Litoral Este. La superficie se ajustará al límite de expropiación de la A-7.
+  - color: '#007fff'
+    titulo: Arroyos
+    estado:
+    - tipo: pend
+      texto: Vigilar
+    texto: La ficha excluye del ámbito el dominio público hidráulico y su servidumbre, que fijará el informe de la Agencia Andaluza del Agua.
+  - color: '#a0522d'
+    titulo: Terreno y arbolado
+    estado:
+    - tipo: pend
+      texto: Condiciona
+    texto: Movimientos de tierra mínimos, respetar el viario existente y el arbolado, reforestar las zonas verdes y tener en cuenta el informe
+      geotécnico de taludes y el deslizamiento del extremo este. Las líneas de alta tensión irán enterradas.
+  cuadro_intro: 'Zonas leídas por color de la imagen «Ordenación pormenorizada completa» de la ficha del PGOU. Superficies medidas sobre la imagen
+    georreferenciada; techo y viviendas repartidos por superficie. Colores de equipamiento: PENDIENTE de confirmar con la leyenda del PGOU.'
+  coste_texto: ''
+  metodo:
+  - - La noticia
+    - 'La Opinión de Málaga, 27/01/2026: la urbanización del Lagarillo prevé 285 chalés, equipamientos y una parcela hotelero-comercial, con acceso
+      solo por Pinares de San Antón.'
+  - - La investigación
+    - El ámbito es el PAM-LE.6 (97) del PGOU de 2011, que incorpora el Plan Parcial LE.8 «Lagarillo». La ficha da 365.887 m², 62.201 m²t y 314
+      viviendas como máximo. El plano del Plan Parcial y el de su modificación no están publicados.
+  - - La delimitación
+    - 'Polígono del SIU (29067PAMLE697): 361.928 m² y 62.201 m²t, un 1,1 % menos de superficie que la ficha.'
+  - - El terreno
+    - MDT de 5 m y ortofoto PNOA del IGN alrededor del ámbito.
+  - - El clima
+    - Diez años de datos horarios (2015-2024) del reanálisis ERA5 en la celda del sector.
+  limites:
+  - 'No hay zonificación ni volúmenes: el plano de parcelas del Plan Parcial y el de su modificación no son públicos, y el plano de calificación
+    del PGOU es una imagen sin vectores.'
+  - El límite es el del SIU, no el del planeamiento vigente.
+  - Las vistas y las horas de sol solo tienen en cuenta el relieve (MDT de 5 m), sin edificios ni arbolado.
+  - El clima sale de un reanálisis (ERA5) con celdas de varios kilómetros.
+  cuadro_antetitulo: Ordenación de la ficha

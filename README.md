@@ -1,0 +1,48 @@
+# Skills de Gu Studio
+
+Skills gratuitas para Claude que ponen a trabajar la IA en procesos reales de
+estudios de arquitectura y promotoras. Se publican de una en una.
+
+Las desarrolla [Gu Studio](https://www.gu.studio), agencia digital para el
+sector inmobiliario con base en Málaga.
+
+## Skills
+
+| skill | qué hace |
+| --- | --- |
+| [masterplan-3d](masterplan-3d/) | Convierte una noticia de urbanismo, un plan parcial o un sector urbanizable español en un visor 3D interactivo sobre el terreno real, en un solo archivo HTML: zonificación, encaje de volúmenes con varios escenarios, vistas al mar, sol, clima, afecciones y cuadro de parcelas, cada dato con su fuente. |
+
+## Instalación
+
+**Claude Code:** copia la carpeta de la skill en `~/.claude/skills/`.
+
+```bash
+git clone https://github.com/gu-studio-cpu/skills.git
+cp -R skills/masterplan-3d ~/.claude/skills/
+```
+
+**Claude.ai:** descarga el `.skill` de la última versión publicada (Releases) y
+súbelo en Ajustes → Capacidades → Skills.
+
+Cada skill explica en su `SKILL.md` lo que necesita (masterplan-3d: Python 3.9
+o superior e internet; los datos son públicos y sin registro).
+
+## La firma de Gu Studio
+
+Lo que generan estas skills sale con la firma de Gu Studio: el logo, el sello
+y «Hecho por Gu Studio» con enlace a gu.studio, además del crédito en los
+metadatos del archivo. Las skills la mantienen siempre. Solo se quita la parte
+visible si quien la usa lo pide expresamente, y cada skill explica cómo.
+
+## Datos y fuentes
+
+Las skills trabajan con datos públicos y citan su origen: en masterplan-3d,
+el SIU del Ministerio, el IGN (MDT y PNOA, CC BY 4.0) y Open-Meteo. Respeta
+las condiciones de uso de cada servicio. Los visores son orientativos y no
+sustituyen al planeamiento ni a un levantamiento topográfico.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
+
+<!-- skills · desarrollado por Gu Studio · https://www.gu.studio -->

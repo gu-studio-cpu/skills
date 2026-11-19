@@ -1,0 +1,158 @@
+# masterplan-3d · desarrollado por Gu Studio · https://www.gu.studio
+# proyecto.yaml · fuente de verdad del sector. Cópiala a la carpeta del proyecto y rellénala por pasos.
+# Regla: cada cifra lleva su fuente (una clave de «fuentes»). Lo que no consta se escribe PENDIENTE
+# y se le pregunta al usuario; nunca se rellena con un valor plausible.
+# Las rutas son relativas a la carpeta de este archivo.
+
+proyecto:
+  nombre: Nombre corto del sector          # aparece en títulos, barra y perfil
+  codigo: PENDIENTE                         # código del planeamiento (p. ej. PAM-LE.7 (97))
+  municipio: PENDIENTE
+  slug: sector                              # nombre del archivo de salida: salida/<slug>_3d.html
+  fecha: 2026-01-01                         # fecha del trabajo (año del horario de verano y pie)
+  crs: 25830                                # EPSG: 25829 (Galicia, oeste), 25830 (centro), 25831 (Cataluña, Baleares)
+  # utc_invierno: 1                         # España peninsular y Baleares
+
+fuentes:                                    # una entrada por documento; el visor las lista en «Método»
+  noticia: {medio: , titulo: , autor: , fecha: , url: , nota: }
+  planeamiento: {titulo: , expediente: , url: }
+  siu: {titulo: "Sistema de Información Urbana (Ministerio de Vivienda), ámbito <IdSector>", url: "https://mapas.fomento.gob.es/arcgis/rest/services/SIU/%C3%81mbitos_o_Sectores/MapServer/0"}
+
+sector:                                     # cifras globales del planeamiento (para los KPI)
+  superficie_m2: {valor: , fuente: , nota_corta: superficie del sector}
+  viviendas: {valor: , fuente: , nota_corta: }     # nota_corta: subtítulo del KPI (si no, se calcula por usos)
+  edificabilidad_m2t: {valor: , fuente: }
+
+urbanizacion:                               # opcional: sin coste_total_eur no sale la sección
+  coste_total_eur: {valor: , fuente: }
+  etiqueta: Estudio económico-financiero
+  partidas_eur:                             # clave: {nombre, valor, destacar}
+    # viales: {nombre: Viales, valor: 1000000, destacar: true}
+
+limite:
+  referencia: datos/brutos/siu_sector.geojson   # polígono oficial (00_siu.py) para georreferenciar
+  usar: referencia                          # referencia | plano: qué límite se dibuja y se usa como sector
+
+plano:                                      # hoja de zonificación (01_inspeccionar_pdf.py ayuda a rellenarlo)
+  tipo: vectorial                           # vectorial | imagen (ver references/planos-pdf.md, «Planos en imagen») | ninguno
+  pdf: datos/brutos/planos.pdf
+  pagina: 0                                 # empieza en 0
+  escala: 1000                              # 1/escala del plano impreso
+  fuente: planeamiento
+  zona_mapa: [0, 0, 2000, 1500]             # x0, y0, x1, y1 en pt: el mapa, sin leyenda, cuadro ni cajetín
+  # excluir: [[0, 950, 600, 1684]]          # rectángulos dentro del mapa que no cuentan (cuadro, leyenda)
+  giro: libre                               # libre (búsqueda de 0 a 360°) | norte (hoja orientada al norte, ±8°)
+  # tolerancia_escala: 0.06                 # descarta ajustes con escala fuera de 1 ± 6 %
+  limite: {tipo: relleno, color: "#000000"} # relleno: puntos o guiones rellenos | trazo: línea (con grosor)
+  #   opciones: max_lado (pt, tamaño máximo de cada guion; 30), encadenar: 25 (solo la cadena más larga)
+  etiquetas: '(M|E|ZV)-\d+'                 # expresión regular de las etiquetas de parcela del mapa
+  # etiquetas_reemplazos: {".": "-"}        # normaliza etiquetas (V.1 → V-1)
+  # etiqueta_cercana_m: 30                  # parcelas pequeñas con la etiqueta fuera: la más cercana a menos de N m
+  tramas:                                   # color (y grosor) de las líneas de trama de cada uso
+    - {color: "#a5dd6e", grosor: 0.27, uso: zona_verde}     # radio: 2.0 (pt de engorde; 1.5 si se pegan parcelas vecinas)
+    # usos: plurifamiliar, ciudad_jardin, unifamiliar_adosada, unifamiliar_aislada, comercial, terciario,
+    #       hotelero, industrial, zona_libre_privada, equipamiento, zona_verde (o nuevos en «usos:»)
+  tabla:                                    # cuadro del plano: id: [ordenanza, superficie m²s, techo m²t, viviendas]
+    # M-1: [Plurifamiliar, 1601.32, 1056.87, 12]
+  otros_m2: {}                              # viario, sistemas técnicos, dominio público... (para el total)
+  afecciones:
+    limites:                                # líneas discontinuas de la leyenda (guiones rellenos de un color)
+      # - {color: "#008ab8", clave: ribera_mar, nombre: Ribera del mar}   # max_lado: 60; tipo: trazo para líneas continuas
+    zonas:                                  # tramas de la leyenda (zonas inundables, dominio público...)
+      # - {color: "#00bfff", grosor: 0.43, clave: dph, nombre: Dominio público hidráulico, nota: }
+
+# usos:                                     # cambia nombres o colores, o añade usos nuevos
+#   plurifamiliar: {nombre: Plurifamiliar CJ}
+#   residencial_protegida: {nombre: Vivienda protegida, color: "#d9a441", vol: "#f0d9a8", lucrativo: true, residencial: true}
+
+# --- plano en imagen (tipo: imagen), en lugar de los campos vectoriales de arriba:
+#  imagen_limite: 1                         # índice de la imagen incrustada con la línea de límite (01 --pagina N la lista)
+#  imagen_zonas: 0                          # imagen con los usos, mismo encuadre
+#  render: {dpi: 200, zona: [x0, y0, x1, y1]}   # o renderizar una zona de la página; o archivo_limite / archivo_zonas
+#  limite_rgb: {min: [180, 0, 170], max: [255, 110, 255]}
+#  m_px: [0.3, 8]                           # rango de metros por píxel a probar
+#  zonas_rgb: [{uso: unifamiliar_aislada, id: UAS, min: [r, g, b], max: [r, g, b], cierre: 2, apertura: 1, min_m2: 150}]
+#  reparto: {unifamiliar_aislada: {techo_m2t: , viviendas: , ordenanza: }}   # sin cuadro: se reparte por superficie
+
+hojas_extra: []                             # otras hojas → capas del visor (huellas, hábitats...)
+#  - clave: huellas
+#    nombre: Huellas del plan
+#    pdf: datos/brutos/planos.pdf
+#    pagina: 4
+#    escala: 1000
+#    zona_mapa: [0, 0, 2300, 2500]
+#    limite: {color: "#545454"}
+#    giro: norte
+#    referencia_parte: oeste                # si la hoja solo muestra una parte del sector: oeste|este|norte|sur|mayor
+#    metodo: rellenos                       # rellenos | contornos | raster
+#    color: "#bfbfbf"
+#    estilo: huella                         # huella | lote | relleno | trama
+#  - clave: habitats
+#    metodo: raster
+#    capas:
+#      - {clave: hic, nombre: Hábitats de interés comunitario, rgb_min: [225, 225, 90], rgb_max: [255, 255, 175], cierre: 4, rellenar_huecos: true, color_visor: "#f4e04d"}
+
+escenarios:                                 # uno o varios; con dos o más, el visor los compara
+  - id: plan
+    nombre: Plan aprobado
+    nota: "Qué es este escenario, en una frase."
+    tipologias:                             # por uso (o por ordenanza); los parámetros salen de las normas urbanísticas
+      plurifamiliar: {tipo: filas_curvas, fondo: 14, plantas: 3, tramo: 40, separacion: 12, retranqueo: 4}
+      unifamiliar_adosada: {tipo: filas_paralelas, fondo: 11, plantas: 2, tramo: 33, separacion: 6, retranqueo: 3}
+      # filas_paralelas admite además separaciones: [14, 22, 32] y paso_extra_max: 90 (más sitio entre filas)
+      # caja admite plantas_max
+      unifamiliar_aislada: {tipo: casas, plantas: 2, retranqueo: 3}
+      comercial: {tipo: caja, plantas: 1, retranqueo: 4}
+    # plantas_por_parcela: {CO-2: 2}
+
+vistas:
+  mar: auto                                 # auto: solo si hay mar en el MDT | no
+  alcance_m: 16000
+  # umbral_grados: 90                       # mínimo de mar para contar como vista (si no, según el máximo del sector)
+  # usos_malla: [unifamiliar_aislada, equipamiento]   # usos con malla de 4 m (por defecto lucrativos, equipamiento y ámbito)
+  # paso_malla_m: 4
+
+clima:
+  anios: [2015, 2024]
+  # viento_caliente: {nombre: terral, de_grados: 280, a_grados: 10, umbral_c: 30}
+
+terreno:
+  alcance_m: 16000                          # MDT alrededor del sector (para las vistas); 10000 si no hay mar cerca
+  # contexto_m: 4000                        # mitad del lado del terreno de contexto
+  # margen_detalle_m: 220                   # margen del terreno de detalle alrededor del sector
+  # cobertura_mdt: Elevacion25830_5         # cobertura WCS del IGN (por defecto según el CRS)
+  # control_costa: ribera_mar               # clave de la afección que se compara con la costa del MDT
+
+comprobaciones:                             # contra los volúmenes de cada escenario; salen en los textos como {id_...}
+  # - {id: ribera, tipo: distancia_linea, afeccion: ribera_mar, umbral_m: 500}   → {ribera_min_m} {ribera_cruces} {ribera_viviendas_dentro}
+  # - {id: servidumbre, tipo: cruce_linea, afeccion: servidumbre_proteccion}      → {servidumbre_cruces} {servidumbre_min_m}
+  # - {id: inundable, tipo: solape_zona, afeccion: inundable}                      → {inundable_volumenes_dentro}
+  # - {id: fabrica, tipo: distancia_punto, punto_wgs84: [36.71, -4.33]}           → {fabrica_min_m} {fabrica_max_m}
+  # siempre: {viviendas} {volumenes} {huella_m2} {techo_m2t}
+
+visor:                                      # textos: frases cortas, datos con fuente, nada de lenguaje de folleto
+  titulo: Nombre en 3D
+  antetitulo: Encaje 3D · Código · Municipio
+  descripcion: Una frase para buscadores y enlaces.
+  entradilla: Dos frases sobre qué se ve y de dónde sale.
+  pie: Encaje orientativo con datos públicos. No sustituye al planeamiento.
+  marca: true                               # firma de Gu Studio (logo, sello y «Hecho por»). Solo false si el usuario pide quitarla
+  # parcela_inicial: M-5
+  # camara: {distancia: 1.0, altura: 1.0, planta: 1.0}   # factores sobre el encuadre automático
+  # cuadro_antetitulo: Ordenación aprobada
+  capa_zonificacion: Zonificación del Plan Parcial
+  capa_afecciones: Afecciones
+  texto_vistas: ""                          # una frase propia del sitio tras la cifra de vistas
+  # clima_titulo: ...                       # si no, «Viento del X y del Y»
+  clima_texto: ""
+  afecciones_intro: ""
+  afecciones:                               # sin elementos no sale la sección
+    # - color: "#5c8ab8"
+    #   titulo: Costas
+    #   estado: [{tipo: pend, texto: Condiciona}]    # tipo: ok | pend
+    #   texto: "{ribera_viviendas_dentro} de las {viviendas} viviendas quedan a menos de 500 m de la ribera."
+  cuadro_intro: ""
+  coste_texto: ""
+  metodo:                                   # pasos [título, texto]; admite {g.residuo_mediano_m:2}, {g.escala:3}, {g.giro_grados:1}, {g.costa_vs_mdt_mediana_m}
+    # - [La noticia, "..."]
+  limites: []                               # si se deja vacío, salen unos límites genéricos

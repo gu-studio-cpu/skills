@@ -1,0 +1,1709 @@
+<!-- masterplan-3d · desarrollado por Gu Studio · https://www.gu.studio -->
+<title>__TITULO__</title>
+<meta name="author" content="Gu Studio · https://www.gu.studio">
+<meta name="generator" content="masterplan-3d · desarrollado por Gu Studio · https://www.gu.studio">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="__DESCRIPCION__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
+<style>
+/* Layout: lectura de arriba abajo. Banda del visor 3D con panel de capas y ficha de manzana a la derecha; debajo, vistas al mar, cuadro, coste y método. Un solo acento (azul petróleo). */
+:root {
+  --bg: #ffffff;
+  --surface: #f4f6f8;
+  --ink: #0f172a;
+  --muted: #586777;
+  --faint: #8794a3;
+  --line: #e1e6eb;
+  --accent: #155e75;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4eff2;
+  --viewer-bg: #e6ecf0;
+  --sea: #a9bfcc;
+  --warn: #b45309;
+  --z-verde: #7fb069;
+  --z-pluri: #efcd63;
+  --z-cj: #e0a13e;
+  --z-uas: #ec8b48;
+  --z-com: #e27a99;
+  --z-eq: #7aa5d4;
+  --z-viario: #d5dbe1;
+  --z-ra: #c9a35a;
+  --z-vp: #4f7a28;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b121a; --surface: #111a24; --ink: #e4ebf2; --muted: #9babbb; --faint: #6f7f90; --line: #1f2c3a;
+    --accent: #5fb4ca; --accent-ink: #0b121a; --accent-soft: #12303b; --viewer-bg: #0f1922; --sea: #1d3644; --warn: #f0a35b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b121a; --surface: #111a24; --ink: #e4ebf2; --muted: #9babbb; --faint: #6f7f90; --line: #1f2c3a;
+  --accent: #5fb4ca; --accent-ink: #0b121a; --accent-soft: #12303b; --viewer-bg: #0f1922; --sea: #1d3644; --warn: #f0a35b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-text); font-size: 15px; line-height: 1.55;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1260px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow, .label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* Header */
+.top { padding-block: 28px 20px; }
+.top .wrap { display: grid; gap: 12px; }
+.top h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 600; line-height: 1.05; }
+.lede { font-size: 1.08rem; color: var(--muted); max-width: 64ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--faint); }
+.meta b { color: var(--ink); font-weight: 600; }
+
+/* KPIs */
+.kpis { padding-block: 8px 24px; }
+.kpis .wrap { display: grid; grid-template-columns: repeat(var(--nk, 6), minmax(0, 1fr)); gap: 0; }
+.kpi { padding: 10px 16px 10px 14px; border-left: 1px solid var(--line); min-width: 0; }
+.kpi:first-child { border-left: 0; padding-left: 0; }
+.kpi .v { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; line-height: 1.2; margin-top: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi .v small { font-size: 0.9rem; font-weight: 500; color: var(--muted); margin-left: 2px; }
+.kpi .s { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+@media (max-width: 980px) { .kpis .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; } .kpi:nth-child(4) { border-left: 0; padding-left: 0; } }
+@media (max-width: 560px) { .kpis .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi:nth-child(odd) { border-left: 0; padding-left: 0; } .kpi:nth-child(4) { border-left: 1px solid var(--line); padding-left: 14px; } .kpi .v { font-size: 1.3rem; } }
+
+/* Viewer band */
+.band { padding-block: 0 40px; }
+.viewer-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .viewer-grid { grid-template-columns: minmax(0, 1fr); } }
+.viewer {
+  position: relative; height: clamp(440px, 70vh, 760px); max-width: 100%;
+  border-radius: var(--radius); overflow: hidden; background: var(--viewer-bg);
+  touch-action: none;
+}
+.viewer canvas { display: block; width: 100%; height: 100%; }
+.viewer .status {
+  position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; text-align: center; padding: 24px;
+}
+.toolbar {
+  position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; pointer-events: none;
+}
+.toolbar > * { pointer-events: auto; }
+.seg {
+  display: inline-flex; background: color-mix(in srgb, var(--bg) 88%, transparent); border: 1px solid var(--line);
+  border-radius: 8px; padding: 3px; gap: 2px; backdrop-filter: blur(6px);
+}
+.seg button, .seg label {
+  font: 500 0.82rem/1 var(--font-text); color: var(--muted); background: transparent; border: 0; border-radius: 6px;
+  padding: 7px 10px; cursor: pointer; white-space: nowrap;
+}
+.seg button:hover, .seg label:hover { color: var(--ink); }
+.seg button[aria-pressed="true"], .seg input:checked + span { color: var(--accent-ink); background: var(--accent); }
+.seg label { padding: 0; }
+.seg label span { display: block; padding: 7px 10px; border-radius: 6px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.north {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); border: 1px solid var(--line);
+}
+.north svg { width: 22px; height: 22px; transition: transform 0.05s linear; }
+.hint {
+  position: absolute; left: 12px; bottom: 12px; font-size: 0.75rem; color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line);
+  max-width: calc(100% - 24px);
+}
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag {
+  position: absolute; transform: translate(-50%, -100%); font: 600 0.72rem/1 var(--font-text); color: #0f172a;
+  background: rgba(255, 255, 255, 0.9); border-radius: 4px; padding: 3px 5px; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+}
+.tag.sel { background: var(--accent); color: var(--accent-ink); }
+
+/* Panel */
+.panel { display: grid; gap: 18px; min-width: 0; }
+.group { display: grid; gap: 8px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.9rem; cursor: pointer; padding: 4px 0; }
+.switch input { appearance: none; width: 34px; height: 20px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; flex: none; transition: background 0.15s; margin: 0; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); transition: transform 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(14px); }
+.panel .seg { width: 100%; }
+.panel .seg label { flex: 1; text-align: center; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 10px; background: var(--bg); }
+.card h3 { font-size: 1.15rem; font-weight: 600; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card h3 span { font: 500 0.82rem var(--font-text); color: var(--muted); }
+.rows { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 0.88rem; margin: 0; }
+.rows dt { color: var(--muted); }
+.rows dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.card .note { font-size: 0.78rem; color: var(--faint); }
+.legend { display: grid; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+.legend .item { display: flex; align-items: center; gap: 8px; }
+.legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.ramp { height: 10px; border-radius: 3px; }
+.ramp-scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* Sections */
+.section { padding-block: 52px; border-top: 1px solid var(--line); }
+.section .wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; }
+@media (max-width: 900px) { .section .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+.section.wide .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.section.wide .intro { max-width: 70ch; }
+.section h2 { font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
+.intro { display: grid; gap: 12px; align-content: start; }
+.intro p { color: var(--muted); max-width: 60ch; }
+.content { display: grid; gap: 28px; min-width: 0; }
+
+.bigstat { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 22px; }
+.bigstat .v { font-family: var(--font-display); font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 600; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.bigstat .t { font-size: 0.98rem; color: var(--muted); max-width: 38ch; padding-bottom: 6px; }
+.slider { display: grid; gap: 6px; max-width: 460px; }
+.slider .lab { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+.slider input { width: 100%; accent-color: var(--accent); }
+
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 12px; align-items: center; font-size: 0.86rem; }
+.bar .n { min-width: 0; }
+.bar .n b { font-weight: 600; }
+.bar .n span { color: var(--faint); margin-left: 4px; }
+.bar .track { height: 10px; background: var(--surface); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.25s ease; }
+.bar .fill.muted { background: var(--faint); }
+.bar .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .bar { grid-template-columns: 90px minmax(0, 1fr) 92px; gap: 8px; } .bar .n span { display: none; } }
+
+figure { margin: 0; display: grid; gap: 8px; }
+figcaption { font-size: 0.8rem; color: var(--faint); max-width: 75ch; }
+.figbox { overflow-x: auto; }
+.figbox svg { display: block; width: 100%; min-width: 560px; height: auto; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+thead th { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--accent-soft); }
+tbody tr.sel td { background: var(--accent-soft); }
+tfoot td { font-weight: 600; border-bottom: 0; }
+tr.sub td { color: var(--muted); cursor: default; }
+tr.sub:hover td { background: transparent; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; vertical-align: 0; }
+
+.money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.money > div { padding: 4px 16px; border-left: 1px solid var(--line); min-width: 0; }
+.money > div:first-child { border-left: 0; padding-left: 0; }
+.money .v { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.money .s { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 560px) { .money { grid-template-columns: minmax(0, 1fr); gap: 10px; } .money > div { border-left: 0; padding-left: 0; } }
+.cost .bar { grid-template-columns: 200px minmax(0, 1fr) 110px; }
+@media (max-width: 560px) { .cost .bar { grid-template-columns: 110px minmax(0, 1fr) 84px; } }
+
+.steps { display: grid; gap: 14px; counter-reset: step; padding: 0; margin: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; counter-increment: step; }
+.steps li::before { content: counter(step); font: 600 0.8rem/26px var(--font-display); width: 26px; height: 26px; text-align: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.steps b { font-weight: 600; }
+.steps p { color: var(--muted); font-size: 0.92rem; }
+.limits { display: grid; gap: 8px; padding-left: 18px; margin: 0; color: var(--muted); font-size: 0.9rem; }
+.sources { display: grid; gap: 6px; font-size: 0.85rem; color: var(--muted); padding-left: 18px; margin: 0; }
+.sources a { word-break: break-word; }
+footer { padding-block: 28px 44px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--faint); }
+
+table.mini td, table.mini th { padding: 7px 10px; }
+table.mini tbody tr { cursor: pointer; }
+.cell-bar { display: inline-block; width: 64px; height: 7px; background: var(--surface); border-radius: 2px; margin-right: 8px; vertical-align: 1px; overflow: hidden; }
+.cell-bar i { display: block; height: 100%; background: var(--accent); }
+.card .pt { border-top: 1px solid var(--line); padding-top: 8px; }
+/* Sun, map select, solar chart, constraints, climate */
+.select { width: 100%; font: 500 0.86rem var(--font-text); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.sunrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) 64px; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--muted); }
+.sunrow input { width: 100%; accent-color: var(--accent); }
+.sunrow span { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 0.78rem var(--font-text); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; cursor: pointer; }
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.legend .ln { width: 16px; height: 0; border-top: 3px dashed; flex: none; }
+.legend .sub { font-size: 0.72rem; color: var(--faint); margin-top: 4px; }
+.panel .seg { flex-wrap: wrap; }
+.solar { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) { .solar { grid-template-columns: minmax(0, 1fr); } }
+.solar svg { width: 100%; height: auto; display: block; max-width: 420px; }
+.statlist { display: grid; gap: 14px; }
+.statlist .v { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.statlist .v small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.statlist .s { font-size: 0.82rem; color: var(--muted); }
+.af { display: grid; gap: 18px; }
+.af-item { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; }
+.af-item .sw { width: 14px; height: 14px; border-radius: 3px; margin-top: 4px; }
+.af-item h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 4px; }
+.af-item p { color: var(--muted); font-size: 0.9rem; max-width: 72ch; }
+.state { display: inline-block; font: 600 0.72rem var(--font-text); letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; }
+.state.ok { background: color-mix(in srgb, #2f855a 16%, transparent); color: #2f855a; }
+.state.pend { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.climate { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .climate { grid-template-columns: minmax(0, 1fr); } }
+.climate svg { width: 100%; height: auto; display: block; }
+.kpi-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kpi-row > div { padding: 2px 14px; border-left: 1px solid var(--line); min-width: 0; }
+.kpi-row > div:first-child { border-left: 0; padding-left: 0; }
+.kpi-row .v { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi-row .s { font-size: 0.78rem; color: var(--muted); }
+@media (max-width: 700px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } .kpi-row > div:nth-child(odd) { border-left: 0; padding-left: 0; } }
+
+
+/* Sticky section nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 25; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.secnav .wrap { display: flex; align-items: center; gap: 20px; height: 48px; }
+.secnav-name { font: 600 0.92rem var(--font-display); color: var(--ink); text-decoration: none; white-space: nowrap; letter-spacing: -0.01em; }
+.secnav-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; margin-left: auto; }
+.secnav-links::-webkit-scrollbar { display: none; }
+.secnav-links a { font: 500 0.82rem var(--font-text); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+.secnav-links a:hover { color: var(--ink); background: var(--surface); }
+.secnav-links a[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+section[id], header[id] { scroll-margin-top: 60px; }
+@media (max-width: 640px) { .secnav-name { display: none; } .secnav-links { margin-left: 0; } }
+
+/* Viewer band v2: viewer and side panel share one height */
+.band { padding-block: 4px 44px; }
+.viewer-grid { --vh: clamp(520px, 78vh, 820px); grid-template-columns: minmax(0, 1fr) 344px; gap: 18px; align-items: stretch; }
+.viewer { height: var(--vh); }
+.panel { display: flex; flex-direction: column; gap: 12px; height: var(--vh); min-height: 0; }
+.scen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.scen-card { position: relative; display: grid; gap: 3px; align-content: start; padding: 11px 12px 12px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; background: var(--bg); transition: border-color 0.15s, background 0.15s; }
+.scen-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.scen-card input { position: absolute; opacity: 0; pointer-events: none; }
+.scen-card:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.scen-card:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scen-t { font: 600 0.88rem/1.25 var(--font-text); color: var(--ink); padding-right: 16px; }
+.scen-t::after { content: ""; position: absolute; top: 13px; right: 12px; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--faint); }
+.scen-card:has(input:checked) .scen-t::after { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 2px var(--accent-soft); }
+.scen-s { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+.scen-n { display: grid; gap: 2px; margin-top: 8px; font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
+.scen-n b { font: 600 1.45rem/1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.scen-card:has(input:checked) .scen-n b { color: var(--accent); }
+.scen-note { font-size: 0.76rem; color: var(--faint); line-height: 1.4; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 0.86rem var(--font-text); color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 10px 9px; cursor: pointer; white-space: nowrap; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs button span { color: var(--accent); font-weight: 600; }
+.panes { flex: 1; min-height: 0; overflow-y: auto; margin-right: -8px; padding-right: 8px; scrollbar-width: thin; }
+.pane[hidden] { display: none; }
+.pane { display: grid; gap: 18px; align-content: start; padding-top: 4px; }
+.pane .group { gap: 6px; }
+.pane .switch { padding: 3px 0; font-size: 0.88rem; }
+.pane .card { border: 0; padding: 0; gap: 10px; }
+.legend-box { position: absolute; left: 12px; top: 64px; width: 244px; max-width: calc(100% - 24px); max-height: min(58%, calc(100% - 128px)); overflow-y: auto;
+  background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.legend-box:has(.legend:empty) { display: none; }
+.legend-toggle { display: flex; align-items: center; gap: 6px; width: 100%; font: 600 0.7rem var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.legend-toggle::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin: -3px 0 0 auto; transition: transform 0.15s; }
+.legend-toggle[aria-expanded="false"]::after { transform: rotate(-135deg); margin-top: 3px; }
+.legend-toggle:hover { color: var(--ink); }
+.legend-box .legend { margin-top: 8px; }
+.legend-box .legend[hidden] { display: none; }
+.legend-box .legend { gap: 5px; font-size: 0.78rem; }
+.legend-box .legend .label { font-size: 0.66rem; margin-top: 4px; }
+.legend-box .legend .label:first-child { margin-top: 0; }
+.legend-box .ramp { min-width: 0; }
+.legend-box .legend .item { line-height: 1.3; }
+.viewer .hint { left: 12px; right: auto; }
+@media (max-width: 1000px) {
+  .viewer-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel { height: auto; }
+  .panes { overflow: visible; margin-right: 0; padding-right: 0; }
+}
+@media (max-width: 700px) {
+  .viewer-grid { --vh: clamp(420px, 62vh, 560px); }
+  .viewer .hint { display: none; }
+  .legend-box { max-width: calc(100% - 24px); max-height: 50%; }
+}
+
+/* Gu Studio brand: lime logo on a dark chip, as in the other Gu demos */
+:root { --gu-lime: #c8d15d; --gu-ink: #141413; }
+.gu-chip { display: inline-flex; align-items: center; padding: 6px 9px; border-radius: 7px; background: var(--gu-ink); color: var(--gu-lime); flex: none; }
+.gu-chip svg { height: 15px; width: auto; display: block; }
+.gu-chip:focus-visible, .gu-mark:focus-visible, .gu-foot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gu-mark { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: flex; align-items: center; padding: 8px 11px; border-radius: 8px;
+  background: rgba(20, 20, 19, 0.74); border: 1px solid rgba(244, 243, 239, 0.14); color: var(--gu-lime); opacity: 0.94; transition: opacity 0.2s, background 0.2s; }
+.gu-mark:hover { opacity: 1; background: rgba(20, 20, 19, 0.9); }
+.gu-mark svg { height: 15px; width: auto; display: block; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.gu-foot { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--faint); font-size: 0.8rem; }
+.gu-foot svg { height: 18px; width: auto; display: block; padding: 6px 9px; box-sizing: content-box; border-radius: 7px; background: var(--gu-ink); color: var(--gu-lime); }
+@media (max-width: 700px) { .gu-mark { padding: 6px 8px; } .gu-mark svg { height: 12px; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<nav class="secnav" aria-label="Secciones">
+  <div class="wrap">
+    <a class="gu-chip" href="https://www.gu.studio" target="_blank" rel="noopener" title="Gu Studio · gu.studio" aria-label="Gu Studio: abrir gu.studio">__MARCA__</a>
+    <a class="secnav-name" href="#top">__NOMBRE__</a>
+    <div class="secnav-links">
+      <a href="#visor">Visor 3D</a><a href="#vistas">Vistas</a><a href="#soleamiento">Sol</a><a href="#clima">Clima</a><a href="#afecciones">Afecciones</a><a href="#cuadro">Cuadro</a><a href="#coste">Urbanización</a><a href="#metodo">Método</a>
+    </div>
+  </div>
+</nav>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <p class="eyebrow">__ANTETITULO__</p>
+    <h1>__TITULO__</h1>
+    <p class="lede">__ENTRADILLA__</p>
+    <p class="meta"><span>__FECHA__</span><span>Solo documentos y datos públicos</span></p>
+  </div>
+</header>
+
+<section class="kpis" aria-label="Cifras del sector">
+  <div class="wrap" id="kpis"></div>
+</section>
+
+<section class="band" id="visor" aria-label="Visor 3D">
+  <div class="wrap viewer-grid">
+    <div class="viewer" id="viewer">
+      <div class="status" id="status">Cargando el terreno y la ordenación…</div>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Encuadre">
+          <button type="button" data-cam="frente" aria-pressed="true">Vista</button>
+          <button type="button" data-cam="arriba" aria-pressed="false">Planta</button>
+          <button type="button" data-cam="contra" aria-pressed="false">Contraplano</button>
+        </div>
+        <div class="north" title="Norte"><svg id="north" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L17 14 L12 11.5 L7 14 Z" fill="currentColor"/><text x="12" y="22.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" font-family="Inter, sans-serif">N</text></svg></div>
+      </div>
+      <div class="legend-box" id="legend-box"><button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="true" aria-controls="legend">Leyenda</button><div class="legend" id="legend"></div></div>
+      <p class="hint">Arrastra para girar · rueda o pellizco para acercar · toca una manzana</p>
+      <a class="gu-mark" href="https://www.gu.studio" target="_blank" rel="noopener" title="gu.studio" aria-label="Gu Studio: abrir gu.studio">__MARCA__</a>
+    </div>
+    <aside class="panel" aria-label="Escenario, capas, sol y ficha de manzana">
+      <div class="scen" id="scen" role="radiogroup" aria-label="Escenario"></div>
+      <p class="scen-note" id="esc-nota"></p>
+      <div class="tabs" role="tablist" aria-label="Panel del visor">
+        <button type="button" role="tab" id="tab-capas" aria-controls="pane-capas" aria-selected="true">Capas</button>
+        <button type="button" role="tab" id="tab-sol" aria-controls="pane-sol" aria-selected="false" tabindex="-1">Sol</button>
+        <button type="button" role="tab" id="tab-manzana" aria-controls="pane-manzana" aria-selected="false" tabindex="-1">Manzana <span id="tab-manzana-id"></span></button>
+      </div>
+      <div class="panes">
+        <div class="pane" id="pane-capas" role="tabpanel" aria-labelledby="tab-capas">
+      <div class="group">
+        <label class="switch" for="lyr-zonas"><span id="lyr-zonas-t">Zonificación</span> <input type="checkbox" id="lyr-zonas" checked></label>
+        <label class="switch" for="lyr-vol">Volúmenes del encaje <input type="checkbox" id="lyr-vol" checked></label>
+        <label class="switch" for="lyr-afec" id="lyr-afec-row"><span id="lyr-afec-t">Afecciones</span> <input type="checkbox" id="lyr-afec"></label>
+        <div id="lyr-extra"></div>
+        <label class="switch" for="lyr-viento">Rosa de los vientos <input type="checkbox" id="lyr-viento"></label>
+        <label class="switch" for="lyr-tags">Nombres de manzana <input type="checkbox" id="lyr-tags" checked></label>
+      </div>
+      <div class="group">
+        <label class="label" for="mapa">Mapa sobre el terreno</label>
+        <select class="select" id="mapa">
+          <option value="none">Ninguno</option>
+          <optgroup label="Sobre las parcelas (malla de 4 m)">
+            <option value="p_mar">Grados de mar visibles</option>
+            <option value="p_dic">Horas de sol el 21 de diciembre</option>
+            <option value="p_jun">Horas de sol el 21 de junio</option>
+            <option value="p_ano">Horas de sol al día, media del año</option>
+          </optgroup>
+          <optgroup label="En todo el sector (malla de 15 m)">
+            <option value="mar">Grados de mar visibles (planta 2)</option>
+            <option value="sol_dic">Horas de sol el 21 de diciembre (suelo)</option>
+            <option value="sol_jun">Horas de sol el 21 de junio (suelo)</option>
+          </optgroup>
+        </select>
+        <div class="seg" role="radiogroup" aria-label="Altura del punto de vista" id="altura-seg">
+          <label><input type="radio" name="altura" id="alt-0" value="0"><span>Planta baja</span></label>
+          <label><input type="radio" name="altura" id="alt-1" value="1"><span>Planta 1</span></label>
+          <label><input type="radio" name="altura" id="alt-2" value="2" checked><span>Planta 2</span></label>
+        </div>
+        <p class="legend sub" id="altura-nota">Los mapas sobre parcelas se calculan a 1,6 m sobre el suelo de cada planta.</p>
+      </div>
+      <div class="group">
+        <p class="label">Color de los volúmenes</p>
+        <div class="seg" role="radiogroup" aria-label="Color de los volúmenes">
+          <label><input type="radio" name="color" id="col-uso" value="uso" checked><span>Uso</span></label>
+          <label><input type="radio" name="color" id="col-mar" value="mar"><span>Vistas al mar</span></label>
+          <label><input type="radio" name="color" id="col-sol" value="sol"><span>Sol en invierno</span></label>
+        </div>
+      </div>
+        </div>
+        <div class="pane" id="pane-sol" role="tabpanel" aria-labelledby="tab-sol" hidden>
+      <div class="group">
+        <p class="label">Día y hora del sol</p>
+        <div class="sunrow"><label for="sol-dia">Día</label><input type="range" id="sol-dia" min="1" max="365" step="1" value="355"><span id="sol-dia-v"></span></div>
+        <div class="sunrow"><label for="sol-hora">Hora</label><input type="range" id="sol-hora" min="6" max="21.5" step="0.25" value="12"><span id="sol-hora-v"></span></div>
+        <div class="chips" role="group" aria-label="Fechas clave">
+          <button type="button" class="chip" data-doy="355">21 dic</button>
+          <button type="button" class="chip" data-doy="80">21 mar</button>
+          <button type="button" class="chip" data-doy="172">21 jun</button>
+        </div>
+        <p class="legend sub" id="sol-pos"></p>
+        <p class="scen-note">Las sombras salen del relieve (MDT de 5 m) y de los volúmenes del escenario elegido. La carta solar de cada manzana está en la sección <a href="#soleamiento">Sol</a>.</p>
+      </div>
+        </div>
+        <div class="pane" id="pane-manzana" role="tabpanel" aria-labelledby="tab-manzana" hidden>
+          <div class="card" id="card" aria-live="polite"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="vistas">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Vistas al mar</p>
+      <h2>Cuánto mar ve cada vivienda</h2>
+      <p id="vistas-texto"></p>
+      <p>Se lanza un rayo por cada grado de horizonte desde la fachada que mira pendiente abajo, hasta 16 km. Hay vista cuando el mar asoma por encima de todo el relieve intermedio. Solo cuenta el terreno: los edificios y árboles que haya en medio pueden tapar parte.</p>
+    </div>
+    <div class="content">
+      <div class="bigstat">
+        <div class="v" id="vistas-pct">—</div>
+        <p class="t" id="vistas-pct-t"></p>
+      </div>
+      <div class="slider">
+        <div class="lab"><label for="umbral">Mínimo de mar visible para contar como vista</label><span class="num" id="umbral-v"></span></div>
+        <input type="range" id="umbral" min="5" max="180" step="5" value="90">
+      </div>
+      <div class="bars" id="vistas-bars"></div>
+      <div class="group">
+        <p class="label" id="pmar-label"></p>
+        <div class="table-wrap"><table class="mini" id="pmar"></table></div>
+        <p class="legend sub">Malla de 4 m sobre el suelo de cada parcela, mirando en todas direcciones, a la altura de los ojos en cada planta. Sirve para decidir dónde colocar la edificación dentro de la parcela; el mapa está en el visor.</p>
+      </div>
+      <figure>
+        <div class="figbox" id="perfil"></div>
+        <figcaption id="perfil-cap"></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="soleamiento">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Soleamiento</p>
+      <h2>Carta solar con el horizonte real</h2>
+      <p>Recorrido del sol en los solsticios y el equinoccio, visto desde la manzana seleccionada. La silueta gris es el horizonte que forma el relieve desde ella, calculado con el MDT hasta 8 km. Las horas de sol se calculan aquí mismo, minuto a minuto.</p>
+      <p>Para ver las sombras de los volúmenes y del relieve, mueve el día y la hora en el panel del visor.</p>
+    </div>
+    <div class="content">
+      <div class="solar">
+        <figure><div id="carta"></div><figcaption id="carta-cap"></figcaption></figure>
+        <div class="statlist" id="sol-stats"></div>
+      </div>
+      <div class="bars" id="sol-bars"></div>
+      <div class="group">
+        <p class="label">Sol sobre el suelo de cada parcela (planta baja, malla de 4 m)</p>
+        <div class="table-wrap"><table class="mini" id="psol"></table></div>
+        <p class="legend sub">Horas de sol directo con el horizonte del relieve en cada punto de la parcela: mínimo, media y máximo. La media anual son horas al día, contando cada semana del año.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="clima">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Clima</p>
+      <h2 id="clima-h"></h2>
+      <p id="clima-texto"></p>
+      <p id="clima-fuente"></p>
+    </div>
+    <div class="content">
+      <div class="kpi-row" id="clima-kpis"></div>
+      <div class="climate">
+        <figure>
+          <div class="chips" role="group" aria-label="Estación" id="rosa-est">
+            <button type="button" class="chip" data-est="ano" aria-pressed="true">Todo el año</button>
+            <button type="button" class="chip" data-est="verano" aria-pressed="false">Verano</button>
+            <button type="button" class="chip" data-est="invierno" aria-pressed="false">Invierno</button>
+          </div>
+          <div id="rosa"></div>
+          <figcaption id="rosa-cap"></figcaption>
+        </figure>
+        <figure><div id="climograma"></div><figcaption>Temperatura máxima y mínima media de cada mes (líneas) y lluvia media mensual (barras).</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="afecciones">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Afecciones</p>
+      <h2>Qué condiciona el sector y cómo encaja</h2>
+      <p id="af-intro"></p>
+    </div>
+    <div class="content"><div class="af" id="af-list"></div></div>
+  </div>
+</section>
+
+<section class="section wide" id="cuadro">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow" id="cuadro-eyebrow">Ordenación aprobada</p>
+      <h2>Cuadro de características, manzana a manzana</h2>
+      <p id="cuadro-intro"></p>
+    </div>
+    <div class="content">
+      <div class="table-wrap">
+        <table id="tabla">
+          <thead><tr><th>Manzana</th><th>Ordenanza</th><th>Superficie m²s</th><th>Techo m²t</th><th>Viv.</th><th>Cotas m</th><th>Pendiente</th><th>Con vista</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="coste">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Urbanización</p>
+      <h2>Lo que cuesta urbanizar</h2>
+      <p id="coste-texto"></p>
+    </div>
+    <div class="content cost">
+      <div class="money" id="money"></div>
+      <div class="bars" id="coste-bars"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="metodo">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Método</p>
+      <h2>De una noticia a un modelo en unas horas</h2>
+      <p>Todo sale de documentos públicos. Cada cifra lleva su fuente y lo que es supuesto se dice.</p>
+    </div>
+    <div class="content">
+      <ol class="steps" id="pasos"></ol>
+      <div class="group">
+        <p class="label">Límites de este encaje</p>
+        <ul class="limits" id="limites"></ul>
+      </div>
+      <div class="group">
+        <p class="label">Fuentes</p>
+        <ul class="sources" id="fuentes"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap foot"><span>__PIE__</span><a class="gu-foot" href="https://www.gu.studio" target="_blank" rel="noopener" aria-label="Gu Studio: abrir gu.studio"><span>Hecho por</span>__MARCA__</a></div></footer>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "__TITULO__", "creator": {"@type": "Organization", "name": "Gu Studio", "url": "https://www.gu.studio"}, "publisher": {"@type": "Organization", "name": "Gu Studio", "url": "https://www.gu.studio"}, "isBasedOn": "masterplan-3d"}</script>
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const D = JSON.parse(document.getElementById('data').textContent);
+console.info('%cmasterplan-3d · desarrollado por Gu Studio · https://www.gu.studio', 'color:#155e75;font-weight:600');
+const T = D.terreno, E = D.encaje, PF = D.perfil, F = D.ficha, G = D.georref;
+const O = E.origen_utm;
+const AF = D.afecciones, SOL = D.sol, CL = D.clima, PG = D.malla;
+const TX = D.textos || {}, CAM = D.camaras, HAY_MAR = !!(E.hay_mar && E.mapa_vistas);
+const HAY_VIV = E.escenarios.some((s) => s.volumenes.some((v) => v.viviendas));
+const MAXV = HAY_MAR ? Math.max(...E.mapa_vistas.grados.filter((v) => v != null)) : 0;
+const cmpId = (a, b) => String(a).localeCompare(String(b), 'es', { numeric: true });
+const $ = (s) => document.querySelector(s);
+
+/* ---------- plot grids: sea and sun on the ground of every plot (4 m) ---------- */
+const PLANTA = ['planta baja', 'planta 1', 'planta 2'];
+const GRID = {};
+for (const g of PG.parcelas) {
+  const capas = {};
+  for (const [k, b] of Object.entries(g.capas)) {
+    const s = atob(b), a = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    capas[k] = a;
+  }
+  const e = { ...g, capas };
+  g.ids.forEach((id) => (GRID[id] = e));
+}
+const RANGE = {};
+for (const m of ['dic', 'jun', 'ano']) {
+  let lo = 254, hi = 0;
+  for (const g of PG.parcelas) for (let h = 0; h < 3; h++) for (const v of GRID[g.ids[0]].capas[`${m}_${h}`]) if (v < 255) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  RANGE[m] = [lo / 10, hi / 10];
+}
+let altura = 2, pickPoint = null;
+const scale = (m, v) => (m === 'mar' ? v : v / 10);
+function gridStats(id, m, h, th = 0) {
+  const g = GRID[id]; if (!g) return null;
+  let n = 0, sum = 0, min = Infinity, max = -Infinity, ok = 0;
+  for (const raw of g.capas[`${m}_${h}`]) {
+    if (raw === 255) continue;
+    const v = scale(m, raw); n++; sum += v; if (v < min) min = v; if (v > max) max = v; if (v >= th) ok++;
+  }
+  return n ? { n, area: n * g.paso * g.paso, mean: sum / n, min, max, pct: (100 * ok) / n } : null;
+}
+function gridValueAt(id, x, y, h) {
+  const g = GRID[id]; if (!g) return null;
+  const i = Math.round((x - g.x0) / g.paso), j = Math.round((y - g.y0) / g.paso);
+  if (i < 0 || j < 0 || i >= g.nx || j >= g.ny) return null;
+  const out = {};
+  for (const m of ['mar', 'dic', 'jun', 'ano']) { const raw = g.capas[`${m}_${h}`][j * g.nx + i]; if (raw === 255) return null; out[m] = scale(m, raw); }
+  return out;
+}
+
+/* ---------- sun (NOAA approximation, same as scripts/04_sol.py) ---------- */
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+function lastSunday(y, m) { const d = new Date(Date.UTC(y, m + 1, 0)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return Math.round((d - Date.UTC(y, 0, 0)) / 864e5); }
+const DST = [lastSunday(SOL.anio, 2), lastSunday(SOL.anio, 9)]; // último domingo de marzo y de octubre
+const utcOffset = (doy) => (doy >= DST[0] && doy < DST[1] ? SOL.utc_invierno + 1 : SOL.utc_invierno);
+function sunPos(doy, hourUTC) {
+  const g = (2 * Math.PI / 365) * (doy - 1 + (hourUTC - 12) / 24);
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const ha = ((hourUTC * 60 + eqt + 4 * SOL.lon) / 4 - 180) * Math.PI / 180, la = SOL.lat * Math.PI / 180;
+  const cz = Math.sin(la) * Math.sin(decl) + Math.cos(la) * Math.cos(decl) * Math.cos(ha);
+  const el = Math.asin(Math.max(-1, Math.min(1, cz))) * 180 / Math.PI;
+  const az = ((Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(decl) * Math.cos(la)) * 180) / Math.PI + 540) % 360;
+  return { az, el };
+}
+const sunLocal = (doy, h) => sunPos(doy, h - utcOffset(doy));
+function dateLabel(doy) { const d = new Date(SOL.anio, 0, doy); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; }
+function hourLabel(h) { const m = Math.round(h * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
+function horizonAt(hz, az) { const s = SOL.paso_azimut, i = Math.floor(az / s) % hz.length, f = az / s - Math.floor(az / s); return hz[i] * (1 - f) + hz[(i + 1) % hz.length] * f; }
+function sunHours(hz, doy) {
+  let n = 0, first = null, last = null, total = 0;
+  for (let h = 4; h < 22; h += 5 / 60) {
+    const s = sunLocal(doy, h);
+    if (s.el <= 0) continue;
+    total++;
+    if (s.el > horizonAt(hz, s.az)) { n++; if (first == null) first = h; last = h; }
+  }
+  return { hours: (n * 5) / 60, astro: (total * 5) / 60, first, last };
+}
+const SUN_RAMP = ['#3d4a66', '#6f6a9a', '#c4806a', '#efb54a', '#fbe6a2'];
+function sunColor(t) {
+  t = Math.max(0, Math.min(1, t)) * (SUN_RAMP.length - 1);
+  const i = Math.min(SUN_RAMP.length - 2, Math.floor(t));
+  return new THREE.Color(SUN_RAMP[i]).lerp(new THREE.Color(SUN_RAMP[i + 1]), t - i);
+}
+
+/* ---------- formatting (es-ES, grouping from 1.000) ---------- */
+function nf(v, d = 0) {
+  if (v == null || Number.isNaN(v)) return '—';
+  const s = Math.abs(v).toFixed(d);
+  let [i, f] = s.split('.');
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (v < 0 ? '−' : '') + i + (f ? ',' + f : '');
+}
+const val = (x) => (x && typeof x === 'object' && 'valor' in x ? x.valor : x);
+
+/* ---------- uses ---------- */
+const USES = {};
+for (const [k, u] of Object.entries(D.usos)) USES[k] = { name: u.nombre, color: u.color, vol: u.vol || u.color, lucr: !!u.lucrativo, res: !!u.residencial };
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const isHouse = (v) => !!v.casa;
+let escenario = E.escenarios[0].id;
+const SCEN = Object.fromEntries(E.escenarios.map((s) => [s.id, s]));
+const VOLS = () => SCEN[escenario].volumenes;
+const SOLV = () => (SOL.volumenes || {})[escenario] || [];
+const ALLVOLS = E.escenarios.flatMap((s) => s.volumenes);
+const RAMP = ['#e3e8ec', '#b3d4dd', '#6aa9bd', '#2a7b94', '#0e4b5f'];
+const RAMP_MAX = Math.min(180, Math.max(60, Math.ceil(MAXV / 30) * 30));
+function rampColor(deg) {
+  const t = Math.max(0, Math.min(1, deg / RAMP_MAX)) * (RAMP.length - 1);
+  const i = Math.min(RAMP.length - 2, Math.floor(t));
+  return new THREE.Color(RAMP[i]).lerp(new THREE.Color(RAMP[i + 1]), t - i);
+}
+
+/* ---------- parcels ---------- */
+const parcels = E.parcelas.map((p) => ({ ...p, key: p.ids.join(' + ') }));
+const lucr = parcels.filter((p) => USES[p.uso]?.lucr);
+const byId = {};
+parcels.forEach((p) => { p.ids.forEach((id) => (byId[id] = p)); byId[p.ids.join(',')] = p; });
+function inRing(x, y, ring) {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function parcelAt(x, y) {
+  const order = [...new Set(parcels.filter((p) => USES[p.uso]?.lucr).map((p) => p.uso)), 'equipamiento', 'zona_libre_privada', 'zona_verde'];
+  for (const u of order) for (const p of parcels) if (p.uso === u && p.anillos && p.anillos.some((r) => inRing(x, y, r)) && !(p.huecos || []).some((h) => inRing(x, y, h))) return p;
+  return null;
+}
+function labelPoint(p) {
+  if (p.punto) return p.punto;
+  const ring = p.anillos.reduce((a, b) => (Math.abs(area(a)) > Math.abs(area(b)) ? a : b));
+  let best = null;
+  const xs = ring.map((q) => q[0]), ys = ring.map((q) => q[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) {
+    const x = x0 + ((x1 - x0) * i) / 24, y = y0 + ((y1 - y0) * j) / 24;
+    if (!inRing(x, y, ring)) continue;
+    let dmin = Infinity;
+    for (let k = 0; k < ring.length; k++) dmin = Math.min(dmin, segDist(x, y, ring[k], ring[(k + 1) % ring.length]));
+    if (!best || dmin > best[2]) best = [x, y, dmin];
+  }
+  return best ? [best[0], best[1]] : ring[0];
+}
+function area(r) { let s = 0; for (let i = 0; i < r.length; i++) { const [a, b] = r[i], [c, d] = r[(i + 1) % r.length]; s += a * d - c * b; } return s / 2; }
+function segDist(x, y, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy);
+}
+
+/* ---------- views statistics (real computation) ---------- */
+function viewStats(th, vols = VOLS()) {
+  const per = {};
+  let viv = 0, ok = 0;
+  for (const v of vols) {
+    if (!v.viviendas) continue;
+    const p = (per[v.parcela] ??= { viv: 0, ok: 0, best: 0 });
+    const g = (v.mar_grados_por_planta || []).filter((x) => x != null);
+    if (!g.length) { p.viv += v.viviendas; continue; }
+    if (isHouse(v)) {
+      const m = Math.max(...g);
+      p.viv += 1; p.best = Math.max(p.best, m); if (m >= th) p.ok += 1;
+    } else {
+      const share = v.viviendas / g.length;
+      g.forEach((x) => { p.viv += share; p.best = Math.max(p.best, x); if (x >= th) p.ok += share; });
+    }
+  }
+  for (const k in per) { viv += per[k].viv; ok += per[k].ok; }
+  return { per, viv, ok, pct: viv ? (100 * ok) / viv : 0 };
+}
+
+/* ---------- KPIs ---------- */
+const S = F.sector || {}, U = F.urbanizacion || {};
+const sumP = (f, key) => parcels.filter(f).reduce((a, p) => a + (p[key] || 0), 0);
+const sup = val(S.superficie_m2) || sumP((p) => p.uso !== 'viario_y_cauce', 'superficie_m2');
+const techo = val(S.edificabilidad_m2t) || sumP((p) => USES[p.uso]?.lucr, 'techo_m2t');
+const totViv = val(S.viviendas) || sumP(() => true, 'viviendas');
+const zv = sumP((p) => p.uso === 'zona_verde', 'superficie_m2');
+const cotas = parcels.filter((p) => p.cota_min != null && p.uso !== 'viario_y_cauce');
+const zmin = Math.min(...cotas.map((p) => p.cota_min)), zmax = Math.max(...cotas.map((p) => p.cota_max));
+const pbl = val(U.coste_total_eur);
+{
+  const byUse = {};
+  parcels.forEach((p) => { if (p.viviendas) byUse[p.uso] = (byUse[p.uso] || 0) + p.viviendas; });
+  const vivNota = (S.viviendas && S.viviendas.nota_corta) || Object.entries(byUse).sort((a, b) => b[1] - a[1]).map(([u, n]) => `${nf(n)} ${(USES[u]?.name || u).toLowerCase()}`).join(' y ');
+  const K = [['Sector', nf(sup), 'm²', (S.superficie_m2 && S.superficie_m2.nota_corta) || 'superficie del sector'],
+    ['Techo máximo', nf(techo), 'm²t', `índice ${nf(techo / sup, 3)} m²t/m²s`], ['Viviendas', nf(totViv), '', vivNota]];
+  if (zv) K.push(['Espacios libres', nf(zv), 'm²', `${nf((100 * zv) / sup)} % del sector`]);
+  if (Number.isFinite(zmax - zmin)) K.push(['Desnivel', nf(zmax - zmin), 'm', `de ${nf(zmin)} a ${nf(zmax)} m sobre el mar`]);
+  if (pbl) K.push(['Urbanización', nf(pbl / 1e6, 2), 'M€', `${nf(pbl / totViv)} € por vivienda`]);
+  $('#kpis').style.setProperty('--nk', K.length);
+  $('#kpis').innerHTML = K.map(([l, v, u, s]) => `<div class="kpi"><p class="label">${l}</p><p class="v">${v}${u ? `<small>${u}</small>` : ''}</p><p class="s">${s}</p></div>`).join('');
+}
+
+/* ---------- 3D ---------- */
+const viewer = $('#viewer');
+const status = $('#status');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+} catch (e) {
+  status.textContent = 'Este navegador no puede mostrar el modelo 3D. El resto de la página funciona.';
+}
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, 5, 40000);
+let controls, detailMat, detailMesh, overlayCanvas, overlayTex, orthoImg, volGroup, sunLight, hemiLight;
+const volMeshes = [];
+const tags = [];
+const DEFAULT_ID = TX.parcela_inicial && byId[TX.parcela_inicial] ? TX.parcela_inicial
+  : (parcels.filter((p) => p.viviendas).sort((a, b) => b.viviendas - a.viviendas)[0] || parcels.find((p) => USES[p.uso]?.lucr) || parcels.find((p) => p.uso !== 'viario_y_cauce') || { ids: [null] }).ids[0];
+let selected = byId[DEFAULT_ID];
+let colorMode = 'uso';
+let threshold = TX.umbral || (MAXV >= 150 ? 90 : MAXV >= 60 ? 30 : 15);
+
+function decodeHeights(b64) {
+  const bin = atob(b64), n = bin.length / 2, out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) / 100;
+  return out;
+}
+const DET = T.detail, CTX = T.context;
+const detH = decodeHeights(DET.heights_cm_u16);
+function hAt(x, y) { // local metres → detail terrain height
+  const gx = (x + O[0] - DET.bbox[0]) / DET.step, gy = (DET.bbox[3] - (y + O[1])) / DET.step;
+  const i = Math.max(0, Math.min(DET.cols - 2, Math.floor(gx))), j = Math.max(0, Math.min(DET.rows - 2, Math.floor(gy)));
+  const fx = Math.min(1, Math.max(0, gx - i)), fy = Math.min(1, Math.max(0, gy - j));
+  const k = j * DET.cols + i;
+  const a = detH[k], b = detH[k + 1], c = detH[k + DET.cols], d = detH[k + DET.cols + 1];
+  return a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + c * (1 - fx) * fy + d * fx * fy;
+}
+
+function terrainGeometry(L, H, opts = {}) {
+  const { rows, cols, step, bbox } = L;
+  const pos = new Float32Array(rows * cols * 3), uv = new Float32Array(rows * cols * 2);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const k = j * cols + i;
+    const x = bbox[0] + i * step - O[0], y = bbox[3] - j * step - O[1];
+    let h = H[k];
+    if (opts.lower) h -= opts.lower(x, y);
+    pos[3 * k] = x; pos[3 * k + 1] = h; pos[3 * k + 2] = -y;
+    uv[2 * k] = i / (cols - 1); uv[2 * k + 1] = 1 - j / (rows - 1);
+  }
+  const idx = [];
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1;
+    if (opts.skip && opts.skip(pos, a, b, c, d)) continue;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(idx), 1));
+  g.computeVertexNormals();
+  return g;
+}
+
+function loadImage(src) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+}
+
+function skirt(L, H) {
+  const { rows, cols, step, bbox } = L, pts = [];
+  const edge = [];
+  for (let i = 0; i < cols; i++) edge.push([i, 0]);
+  for (let j = 1; j < rows; j++) edge.push([cols - 1, j]);
+  for (let i = cols - 2; i >= 0; i--) edge.push([i, rows - 1]);
+  for (let j = rows - 2; j >= 0; j--) edge.push([0, j]);
+  const pos = [];
+  for (let n = 0; n < edge.length - 1; n++) {
+    const p = edge[n].concat(), q = edge[n + 1].concat();
+    const P = [bbox[0] + p[0] * step - O[0], H[p[1] * cols + p[0]], -(bbox[3] - p[1] * step - O[1])];
+    const Q = [bbox[0] + q[0] * step - O[0], H[q[1] * cols + q[0]], -(bbox[3] - q[1] * step - O[1])];
+    const Pb = [P[0], P[1] - 30, P[2]], Qb = [Q[0], Q[1] - 30, Q[2]];
+    pos.push(...P, ...Pb, ...Q, ...Q, ...Pb, ...Qb);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#b8ab92', side: THREE.DoubleSide }));
+}
+
+/* overlay canvas: ortho + zoning + views map + selection */
+function drawOverlay() {
+  if (!overlayCanvas) return;
+  const W = overlayCanvas.width, H = overlayCanvas.height, bb = DET.bbox;
+  const ctx = overlayCanvas.getContext('2d');
+  const px = (x) => ((x + O[0] - bb[0]) / (bb[2] - bb[0])) * W;
+  const py = (y) => ((bb[3] - (y + O[1])) / (bb[3] - bb[1])) * H;
+  const path = (rings) => { ctx.beginPath(); rings.forEach((r) => { r.forEach(([x, y], i) => (i ? ctx.lineTo(px(x), py(y)) : ctx.moveTo(px(x), py(y)))); ctx.closePath(); }); };
+  const mpx = W / (bb[2] - bb[0]); // canvas pixels per metre
+  const polys = (list) => { ctx.beginPath(); list.forEach((poly) => poly.forEach((r) => { r.forEach(([x, y], i) => (i ? ctx.lineTo(px(x), py(y)) : ctx.moveTo(px(x), py(y)))); ctx.closePath(); })); };
+  const hatch = (color, gap = 10, angle = 45) => {
+    const t = document.createElement('canvas'); t.width = t.height = gap;
+    const c = t.getContext('2d'); c.strokeStyle = color; c.lineWidth = 2.2;
+    c.beginPath(); if (angle === 45) { c.moveTo(0, gap); c.lineTo(gap, 0); } else { c.moveTo(0, 0); c.lineTo(gap, gap); } c.stroke();
+    return ctx.createPattern(t, 'repeat');
+  };
+  ctx.globalAlpha = 1;
+  ctx.drawImage(orthoImg, 0, 0, W, H);
+  const showZ = $('#lyr-zonas').checked, mode = $('#mapa').value, showMap = mode !== 'none';
+  if (['mar', 'sol_dic', 'sol_jun'].includes(mode)) { // sector-wide grid map clipped to the sector
+    const vm = mode === 'mar' ? E.mapa_vistas : SOL.mapa, small = document.createElement('canvas');
+    small.width = vm.cols; small.height = vm.filas;
+    const sc = small.getContext('2d'), img = sc.createImageData(vm.cols, vm.filas);
+    const vals = mode === 'mar' ? vm.grados : SOL.mapa[mode === 'sol_dic' ? '21_dic' : '21_jun'];
+    const astro = SOL.fechas[mode === 'sol_jun' ? '21 jun' : '21 dic'].horas_sol_astronomico;
+    for (let j = 0; j < vm.filas; j++) for (let i = 0; i < vm.cols; i++) {
+      const v = vals[j * vm.cols + i], k = ((vm.filas - 1 - j) * vm.cols + i) * 4;
+      if (v == null) continue;
+      const c = mode === 'mar' ? rampColor(v) : sunColor((v - astro * 0.4) / (astro * 0.6));
+      img.data[k] = c.r * 255; img.data[k + 1] = c.g * 255; img.data[k + 2] = c.b * 255; img.data[k + 3] = 225;
+    }
+    sc.putImageData(img, 0, 0);
+    ctx.save();
+    path(E.limites); ctx.clip();
+    ctx.globalAlpha = 0.82; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    const x0 = vm.x0 - vm.paso / 2, y1 = vm.y0 + (vm.filas - 0.5) * vm.paso;
+    ctx.drawImage(small, px(x0), py(y1), vm.cols * vm.paso * mpx, vm.filas * vm.paso * mpx);
+    ctx.restore();
+  }
+  if (mode.startsWith('p_')) { // plot grids, clipped to each plot
+    const metric = mode.slice(2), seen = new Set();
+    for (const p of parcels) {
+      const g = GRID[p.ids[0]];
+      if (!g || seen.has(g) || !p.anillos) continue;
+      seen.add(g);
+      const src = g.capas[`${metric}_${altura}`], arr = Uint8Array.from(src);
+      for (let it = 0; it < 2; it++) { // grow one cell outwards so smoothing does not fade the plot edge
+        const cp = Uint8Array.from(arr);
+        for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+          if (cp[j * g.nx + i] !== 255) continue;
+          for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const a = i + di, b = j + dj;
+            if (a >= 0 && b >= 0 && a < g.nx && b < g.ny && cp[b * g.nx + a] !== 255) { arr[j * g.nx + i] = cp[b * g.nx + a]; break; }
+          }
+        }
+      }
+      const small = document.createElement('canvas'); small.width = g.nx; small.height = g.ny;
+      const sc = small.getContext('2d'), img = sc.createImageData(g.nx, g.ny);
+      for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+        const raw = arr[j * g.nx + i]; if (raw === 255) continue;
+        const v = scale(metric, raw);
+        const c = metric === 'mar' ? rampColor(v) : sunColor((v - RANGE[metric][0]) / (RANGE[metric][1] - RANGE[metric][0] || 1));
+        const k = ((g.ny - 1 - j) * g.nx + i) * 4;
+        img.data[k] = c.r * 255; img.data[k + 1] = c.g * 255; img.data[k + 2] = c.b * 255; img.data[k + 3] = 240;
+      }
+      sc.putImageData(img, 0, 0);
+      ctx.save(); path(p.anillos); ctx.clip();
+      ctx.globalAlpha = 0.92; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(small, px(g.x0 - g.paso / 2), py(g.y0 + (g.ny - 0.5) * g.paso), g.nx * g.paso * mpx, g.ny * g.paso * mpx);
+      ctx.restore();
+    }
+  }
+  if (showZ) {
+    for (const p of parcels) {
+      if (!p.anillos) continue;
+      if (mode.startsWith('p_') && GRID[p.ids[0]]) { path(p.anillos); ctx.globalAlpha = 0.9; ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke(); continue; }
+      path(p.anillos.concat(p.huecos || []));
+      ctx.fillStyle = USES[p.uso]?.color || '#cccccc';
+      ctx.globalAlpha = p.uso === 'viario_y_cauce' ? (showMap ? 0.3 : 0.55) : showMap ? 0.12 : 0.5;
+      ctx.fill('evenodd');
+      ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke();
+    }
+  }
+  for (const L of AF.extra || []) {
+    const cb = document.getElementById(`lyr-x-${L.clave}`);
+    if (!cb || !cb.checked) continue;
+    polys(L.poligonos);
+    if (L.estilo === 'huella') { ctx.globalAlpha = 0.75; ctx.fillStyle = '#ffffff'; ctx.fill('evenodd'); ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.strokeStyle = L.color; ctx.stroke(); }
+    else if (L.estilo === 'lote') { ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.strokeStyle = L.color; ctx.setLineDash([10, 7]); ctx.stroke(); ctx.setLineDash([]); }
+    else if (L.estilo === 'trama') { ctx.globalAlpha = 0.9; ctx.fillStyle = hatch(L.color, 12, 45); ctx.fill('evenodd'); }
+    else { ctx.globalAlpha = 0.42; ctx.fillStyle = L.color; ctx.fill('evenodd'); ctx.globalAlpha = 0.9; ctx.lineWidth = 2.5; ctx.strokeStyle = L.color; ctx.stroke(); }
+  }
+  if ($('#lyr-afec').checked) {
+    for (const z of AF.zonas) {
+      polys(z.poligonos); ctx.globalAlpha = 0.85; ctx.fillStyle = hatch(z.color, 9, z.clave === 'dph' ? 135 : 45); ctx.fill('evenodd');
+      ctx.globalAlpha = 0.25; ctx.fillStyle = z.color; ctx.fill('evenodd');
+    }
+    ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+    for (const l of AF.limites) {
+      ctx.strokeStyle = l.color; ctx.lineWidth = Math.max(3, 0.9 * mpx);
+      ctx.beginPath();
+      for (const [[x0, y0], [x1, y1]] of l.segmentos) { ctx.moveTo(px(x0), py(y0)); ctx.lineTo(px(x1), py(y1)); }
+      ctx.stroke();
+    }
+  }
+  if ($('#lyr-viento').checked) drawRoseOnGround(ctx, px, py, mpx);
+  // sector limit
+  ctx.globalAlpha = 1; path(E.limites);
+  ctx.setLineDash([18, 10]); ctx.lineWidth = 5; ctx.strokeStyle = '#111827'; ctx.stroke(); ctx.setLineDash([]);
+  if (selected && selected.anillos) {
+    path(selected.anillos); ctx.lineWidth = 9; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+    ctx.lineWidth = 5; ctx.strokeStyle = cssVar('--accent'); ctx.stroke();
+  }
+  if (pickPoint) {
+    ctx.beginPath(); ctx.arc(px(pickPoint.x), py(pickPoint.y), 3.5 * mpx, 0, 2 * Math.PI);
+    ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+  }
+  if (overlayTex) overlayTex.needsUpdate = true;
+}
+
+function buildVolumes() {
+  volGroup = new THREE.Group();
+  const edgeMat = new THREE.LineBasicMaterial({ color: '#334155', transparent: true, opacity: 0.45 });
+  for (const [i, v] of VOLS().entries()) {
+    const shape = new THREE.Shape(v.anillo.map(([x, y]) => new THREE.Vector2(x, y)));
+    for (let f = 0; f < v.plantas; f++) {
+      const bottom = f === 0 ? v.z - 6 : v.z + f * E.planta_m, top = v.z + (f + 1) * E.planta_m;
+      const g = new THREE.ExtrudeGeometry(shape, { depth: top - bottom, bevelEnabled: false });
+      g.rotateX(-Math.PI / 2); g.translate(0, bottom, 0);
+      const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#ffffff' }));
+      m.castShadow = true; m.receiveShadow = true;
+      m.userData = { v, floor: f, i };
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), edgeMat);
+      m.add(e);
+      volGroup.add(m); volMeshes.push(m);
+    }
+  }
+  scene.add(volGroup);
+}
+
+function paintVolumes() {
+  for (const m of volMeshes) {
+    const { v, floor } = m.userData;
+    let c;
+    if (colorMode === 'mar') {
+      const g = v.mar_grados_por_planta;
+      c = g.length ? rampColor(isHouse(v) ? Math.max(...g) : g[Math.min(floor, g.length - 1)]) : new THREE.Color('#cbd5df');
+    } else if (colorMode === 'sol') {
+      const s = SOLV()[m.userData.i];
+      const astro = SOL.fechas['21 dic'].horas_sol_astronomico;
+      c = s ? sunColor((s['21_dic'][Math.min(floor, s['21_dic'].length - 1)] - astro * 0.4) / (astro * 0.6)) : new THREE.Color('#cbd5df');
+    } else c = new THREE.Color(USES[v.uso]?.vol || '#e5e7eb');
+    m.material.color.copy(c);
+    const sel = selected && selected.ids.includes(v.parcela);
+    m.material.emissive.set(sel ? cssVar('--accent') : '#000000');
+    m.material.emissiveIntensity = sel ? 0.28 : 0;
+  }
+}
+
+function buildTags() {
+  const box = $('#labels');
+  for (const p of parcels) {
+    if (!(USES[p.uso]?.lucr || p.uso === 'equipamiento') || p.uso === 'zona_libre_privada') continue;
+    const [x, y] = labelPoint(p);
+    const top = Math.max(...ALLVOLS.filter((v) => v.parcela === p.ids.join(',') || p.ids.includes(v.parcela)).map((v) => v.z + v.plantas * E.planta_m), hAt(x, y));
+    const el = document.createElement('div');
+    el.className = 'tag'; el.textContent = p.ids.join(' · ');
+    box.appendChild(el);
+    tags.push({ el, p, pos: new THREE.Vector3(x, top + 8, -y) });
+  }
+}
+
+const tmp = new THREE.Vector3();
+function placeTags() {
+  const show = $('#lyr-tags').checked;
+  const w = viewer.clientWidth, h = viewer.clientHeight;
+  for (const t of tags) {
+    tmp.copy(t.pos).project(camera);
+    const vis = show && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+    t.el.hidden = !vis;
+    if (vis) t.el.style.transform = `translate(${((tmp.x + 1) / 2) * w}px, ${((1 - tmp.y) / 2) * h}px) translate(-50%, -100%)`;
+    t.el.classList.toggle('sel', selected === t.p);
+  }
+}
+
+const CAMS = { frente: CAM.frente, arriba: CAM.arriba, contra: CAM.contra };
+let anim = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function goCam(name) {
+  const c = CAMS[name];
+  document.querySelectorAll('[data-cam]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cam === name)));
+  const to = { pos: new THREE.Vector3(...c.pos), target: new THREE.Vector3(...c.target) };
+  if (reduce || !controls) { camera.position.copy(to.pos); controls && controls.target.copy(to.target); return; }
+  anim = { t0: performance.now(), from: { pos: camera.position.clone(), target: controls.target.clone() }, to };
+}
+
+function sceneColors() {
+  const bg = new THREE.Color(cssVar('--viewer-bg'));
+  scene.background = bg;
+  scene.fog = new THREE.Fog(bg, 2600, 7200);
+  if (scene.userData.sea) scene.userData.sea.material.color.set(T.mar_hex || cssVar('--sea'));
+}
+
+async function init3D() {
+  if (!renderer) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  viewer.prepend(renderer.domElement);
+
+  hemiLight = new THREE.HemisphereLight('#ffffff', '#b9b2a2', 1.05);
+  scene.add(hemiLight);
+  sunLight = new THREE.DirectionalLight('#fff4e0', 1.9);
+  sunLight.castShadow = true;
+  const SH = CAM.sombra_m || 700;
+  Object.assign(sunLight.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 10, far: 4000 + 2 * SH });
+  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.normalBias = 0.8;
+  sunLight.target.position.set(0, 100, 0);
+  scene.add(sunLight, sunLight.target);
+
+  const [ctxImg, detImg] = await Promise.all([loadImage(CTX.ortho_uri), loadImage(DET.ortho_uri)]);
+  orthoImg = detImg;
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+
+  // context terrain, with a hole under the detail patch
+  const ctxH = decodeHeights(CTX.heights_cm_u16);
+  const db = DET.bbox.map((v, i) => v - (i % 2 ? O[1] : O[0]));
+  const m = CTX.step * 1.5;
+  const insideDet = (x, y, pad) => x > db[0] + pad && x < db[2] - pad && y > db[1] + pad && y < db[3] - pad;
+  const ctxGeo = terrainGeometry(CTX, ctxH, {
+    lower: (x, y) => (insideDet(x, y, -m) ? 4 : 0),
+    skip: (pos, ...v) => v.every((k) => insideDet(pos[3 * k], -pos[3 * k + 2], m)),
+  });
+  const ctxTex = new THREE.Texture(ctxImg); ctxTex.colorSpace = THREE.SRGBColorSpace; ctxTex.anisotropy = aniso; ctxTex.needsUpdate = true;
+  const ctxMesh = new THREE.Mesh(ctxGeo, new THREE.MeshLambertMaterial({ map: ctxTex }));
+  ctxMesh.receiveShadow = true;
+  scene.add(ctxMesh);
+
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(80000, 80000).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: T.mar_hex || cssVar('--sea') }));
+  sea.position.y = -0.8; scene.add(sea); scene.userData.sea = sea;
+
+  // detail terrain with the overlay canvas
+  overlayCanvas = document.createElement('canvas');
+  overlayCanvas.width = Math.min(detImg.naturalWidth, 4096); overlayCanvas.height = Math.min(detImg.naturalHeight, 4096);
+  overlayTex = new THREE.CanvasTexture(overlayCanvas);
+  overlayTex.colorSpace = THREE.SRGBColorSpace; overlayTex.anisotropy = aniso;
+  drawOverlay();
+  detailMat = new THREE.MeshLambertMaterial({ map: overlayTex, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  detailMesh = new THREE.Mesh(terrainGeometry(DET, detH), detailMat);
+  detailMesh.receiveShadow = true;
+  detailMesh.castShadow = true; // the hillside shades itself with a low sun
+  scene.add(detailMesh);
+  scene.add(skirt(DET, detH));
+
+  buildVolumes(); paintVolumes(); buildTags();
+  sceneColors();
+  setSun();
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 90; controls.maxDistance = Math.max(5200, 9 * (CAM.radio_m || 600));
+  controls.screenSpacePanning = false;
+  controls.addEventListener('start', () => { anim = null; document.querySelectorAll('[data-cam]').forEach((b) => b.setAttribute('aria-pressed', 'false')); });
+  camera.position.set(...CAMS.frente.pos); controls.target.set(...CAMS.frente.target);
+  document.querySelectorAll('[data-cam]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cam === 'frente')));
+
+  const resize = () => {
+    const w = viewer.clientWidth, h = viewer.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(viewer); resize();
+
+  // picking
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects([...($('#lyr-vol').checked ? volMeshes : []), detailMesh], false);
+    if (!hits.length) return;
+    const h = hits[0];
+    const onVolume = !!h.object.userData.v;
+    const p = onVolume ? byId[h.object.userData.v.parcela] : parcelAt(h.point.x, -h.point.z);
+    pickPoint = !onVolume && p && GRID[p.ids[0]] ? { x: h.point.x, y: -h.point.z } : null;
+    if (p) { select(p); showTab('manzana'); }
+  });
+
+  const north = $('#north');
+  const dir = new THREE.Vector3();
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    if (anim) {
+      const t = Math.min(1, (now - anim.t0) / 1100), k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      camera.position.lerpVectors(anim.from.pos, anim.to.pos, k);
+      controls.target.lerpVectors(anim.from.target, anim.to.target, k);
+      if (t >= 1) anim = null;
+    }
+    controls.update();
+    camera.getWorldDirection(dir);
+    north.style.transform = `rotate(${-Math.atan2(dir.x, -dir.z) * 180 / Math.PI}deg)`;
+    renderer.render(scene, camera);
+    placeTags();
+  })(performance.now());
+  status.hidden = true;
+}
+
+/* ---------- panel ---------- */
+function useName(p) { return p.ordenanza || USES[p.uso]?.name || p.uso; }
+function renderCard() {
+  const p = selected, st = viewStats(threshold), ps = p && st.per[p.ids[0]];
+  if (!p) { $('#card').innerHTML = ''; return; }
+  const rows = [['Superficie', `${nf(p.superficie_m2)} m²`]];
+  if (p.techo_m2t) rows.push(['Techo máximo', `${nf(p.techo_m2t)} m²t`], ['Edificabilidad', `${nf(p.techo_m2t / p.superficie_m2, 3)} m²t/m²s`]);
+  if (p.viviendas) rows.push(['Viviendas', nf(p.viviendas)]);
+  if (p.cota_min != null) rows.push(['Cotas del terreno', `${nf(p.cota_min)}–${nf(p.cota_max)} m`], ['Pendiente media', `${nf(p.pendiente_media_pct)} %`]);
+  if (ps && HAY_MAR) rows.push([`Con vista ≥ ${threshold}°`, `${nf(ps.ok)} de ${nf(ps.viv)}`], ['Mejor planta', `${nf(ps.best)}° de mar`]);
+  const g = GRID[p.ids[0]];
+  let ground = '';
+  if (g) {
+    const sm = gridStats(p.ids[0], 'mar', altura, threshold), sd = gridStats(p.ids[0], 'dic', altura), sa = gridStats(p.ids[0], 'ano', altura);
+    const gr = (HAY_MAR ? [[`Suelo con vista ≥ ${threshold}°`, `${nf(sm.pct)} %`], ['Mar visible', `${nf(sm.min)}–${nf(sm.max)}°`]] : []).concat([['Sol el 21 de diciembre', `${nf(sd.min, 1)}–${nf(sd.max, 1)} h`], ['Sol, media del año', `${nf(sa.mean, 1)} h/día`]]);
+    ground = `<p class="label pt">Sobre la parcela, en ${PLANTA[altura]}</p><dl class="rows">${gr.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+    const v = pickPoint && gridValueAt(p.ids[0], pickPoint.x, pickPoint.y, altura);
+    if (v) ground += `<p class="label pt">Punto tocado, en ${PLANTA[altura]}</p><dl class="rows">${HAY_MAR ? `<dt>Mar visible</dt><dd>${nf(v.mar)}°</dd>` : ''}<dt>Sol el 21 de diciembre</dt><dd>${nf(v.dic, 1)} h</dd><dt>Sol el 21 de junio</dt><dd>${nf(v.jun, 1)} h</dd><dt>Sol, media del año</dt><dd>${nf(v.ano, 1)} h/día</dd></dl>`;
+  } else {
+    const hz = SOL.parcelas[p.ids[0]];
+    if (hz) rows.push(['Sol el 21 de diciembre', `${nf(sunHours(hz.horizonte, 355).hours, 1)} h`], ['Sol el 21 de junio', `${nf(sunHours(hz.horizonte, 172).hours, 1)} h`]);
+  }
+  $('#card').innerHTML = `<p class="label">Manzana seleccionada</p><h3>${p.key} <span>${useName(p)}</span></h3>
+    <dl class="rows">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${ground}
+    <p class="note">Toca cualquier punto de una manzana para leer sus vistas y su sol.</p>`;
+}
+function renderLegend() {
+  const zones = Object.keys(USES).filter((u) => u !== 'viario_y_cauce' && parcels.some((p) => p.uso === u));
+  const mode = $('#mapa').value;
+  const out = [];
+  if (colorMode === 'mar' || mode === 'mar' || mode === 'p_mar') out.push(`<p class="label">Grados de mar visibles${mode === 'p_mar' ? `, ${PLANTA[altura]}` : ''}</p><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="ramp-scale"><span>0°</span><span>${RAMP_MAX / 3}°</span><span>${(2 * RAMP_MAX) / 3}°</span><span>${RAMP_MAX}° o más</span></div>`);
+  if (['p_dic', 'p_jun', 'p_ano'].includes(mode)) {
+    const m = mode.slice(2), [lo, hi] = RANGE[m];
+    const lab = { dic: 'Horas de sol el 21 de diciembre', jun: 'Horas de sol el 21 de junio', ano: 'Horas de sol al día, media del año' }[m];
+    out.push(`<p class="label">${lab}, ${PLANTA[altura]}</p><div class="ramp" style="background:linear-gradient(90deg,${SUN_RAMP.join(',')})"></div><div class="ramp-scale"><span>${nf(lo, 1)} h</span><span>${nf(hi, 1)} h</span></div>`);
+  }
+  if (colorMode === 'sol' || mode.startsWith('sol_')) {
+    const k = mode === 'sol_jun' && colorMode !== 'sol' ? '21 jun' : '21 dic', a = SOL.fechas[k].horas_sol_astronomico;
+    out.push(`<p class="label">Horas de sol directo, ${k}</p><div class="ramp" style="background:linear-gradient(90deg,${SUN_RAMP.join(',')})"></div><div class="ramp-scale"><span>${nf(a * 0.4, 1)} h o menos</span><span>${nf(a, 1)} h</span></div>`);
+  }
+  if ($('#lyr-zonas').checked) out.push(`<p class="label">Zonificación</p>${zones.map((z) => `<div class="item"><span class="sw" style="background:${USES[z].color}"></span>${USES[z].name}</div>`).join('')}`);
+  if ($('#lyr-afec').checked && (AF.zonas.length || AF.limites.length)) {
+    out.push(`<p class="label">Afecciones</p>` + AF.zonas.map((z) => `<div class="item"><span class="sw" style="background:${z.color};opacity:.6"></span>${z.nombre}</div>`).join('')
+      + AF.limites.map((l) => `<div class="item"><span class="ln" style="border-color:${l.color}"></span>${l.nombre}</div>`).join(''));
+  }
+  for (const L of AF.extra || []) {
+    const cb = document.getElementById(`lyr-x-${L.clave}`);
+    if (!cb || !cb.checked) continue;
+    const sw = L.estilo === 'huella' ? `background:#fff;border:2px solid ${L.color}` : L.estilo === 'lote' ? `border:2px dashed ${L.color}` : L.estilo === 'trama' ? `background:repeating-linear-gradient(45deg,${L.color} 0 2px,transparent 2px 5px)` : `background:${L.color};opacity:.6`;
+    out.push(`<p class="label">${L.nombre}</p><div class="item"><span class="sw" style="${sw}"></span>${nf(L.area_m2)} m²</div>`);
+  }
+  $('#legend').innerHTML = out.join('');
+}
+function select(p) {
+  selected = p;
+  $('#tab-manzana-id').textContent = p ? p.key : '';
+  renderCard(); renderTable(); renderSolar(); renderPlotTables();
+  if (overlayCanvas) { drawOverlay(); paintVolumes(); }
+}
+
+/* ---------- sun in the 3D view ---------- */
+let sunDoy = 355, sunHour = 12;
+function setSun() {
+  const s = sunLocal(sunDoy, sunHour);
+  $('#sol-dia-v').textContent = dateLabel(sunDoy);
+  $('#sol-hora-v').textContent = hourLabel(sunHour);
+  document.querySelectorAll('[data-doy]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.doy === sunDoy)));
+  $('#sol-pos').textContent = s.el > 0
+    ? `Sol a ${nf(s.az)}° de azimut y ${nf(s.el)}° de altura (hora oficial, UTC+${utcOffset(sunDoy)}).`
+    : 'El sol está bajo el horizonte a esa hora.';
+  if (sunLight) {
+    const el = (Math.max(s.el, 0.5) * Math.PI) / 180, az = (s.az * Math.PI) / 180;
+    const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+    sunLight.position.copy(sunLight.target.position).addScaledVector(dir, 2000);
+    sunLight.intensity = s.el > 0 ? 1.9 * Math.min(1, 0.35 + s.el / 25) : 0;
+    sunLight.color.set(s.el < 10 ? '#ffd9a8' : '#fff4e0');
+    hemiLight.intensity = s.el > 0 ? 1.05 : 0.55;
+  }
+  renderSolar();
+}
+
+/* wind rose drawn on the ground, centred on the sector */
+function roseData(est) {
+  const months = est === 'verano' ? [5, 6, 7] : est === 'invierno' ? [11, 0, 1] : [...Array(12).keys()];
+  const S = CL.sectores.map(() => [0, 0, 0, 0]);
+  let tot = 0;
+  for (const m of months) {
+    tot += CL.calmas_mes[m];
+    CL.rosa_mes[m].forEach((cls, s) => cls.forEach((n, b) => { S[s][b] += n; tot += n; }));
+  }
+  return { S: S.map((cls) => cls.map((n) => (100 * n) / tot)), tot };
+}
+const ROSE_COLORS = ['#cfe3ea', '#86b9ca', '#3e8aa3', '#155e75'];
+function drawRoseOnGround(ctx, px, py, mpx) {
+  const { S } = roseData('ano');
+  const ring = E.limites.flat(), cx = ring.reduce((a, q) => a + q[0], 0) / ring.length, cy = ring.reduce((a, q) => a + q[1], 0) / ring.length;
+  const max = Math.max(...S.map((c) => c.reduce((a, b) => a + b, 0)));
+  const R = 300, k = R / max, X = px(cx), Y = py(cy);
+  ctx.save(); ctx.globalAlpha = 0.9;
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2;
+  for (const f of [0.25, 0.5, 0.75, 1]) { ctx.beginPath(); ctx.arc(X, Y, R * f * mpx, 0, 2 * Math.PI); ctx.stroke(); }
+  S.forEach((cls, s) => {
+    let r0 = 0;
+    cls.forEach((v, b) => {
+      const r1 = r0 + v * k, a0 = ((s * 22.5 - 9 - 90) * Math.PI) / 180, a1 = ((s * 22.5 + 9 - 90) * Math.PI) / 180;
+      ctx.beginPath(); ctx.arc(X, Y, r1 * mpx, a0, a1); ctx.arc(X, Y, r0 * mpx, a1, a0, true); ctx.closePath();
+      ctx.fillStyle = ROSE_COLORS[b]; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1; ctx.stroke();
+      r0 = r1;
+    });
+  });
+  ctx.fillStyle = '#ffffff'; ctx.font = `600 ${Math.round(26 * mpx / 2.5)}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  [['N', 0], ['E', 90], ['S', 180], ['O', 270]].forEach(([t, a]) => { const r = (R + 22) * mpx, ang = ((a - 90) * Math.PI) / 180; ctx.fillText(t, X + r * Math.cos(ang), Y + r * Math.sin(ang)); });
+  ctx.restore();
+}
+
+/* ---------- solar chart ---------- */
+function renderSolar() {
+  const p = selected && SOL.parcelas[selected.ids[0]] ? selected : byId[DEFAULT_ID];
+  if (!p || !SOL.parcelas[p.ids[0]]) return;
+  const H = SOL.parcelas[p.ids[0]], hz = H.horizonte;
+  const W = 420, cx = 210, cy = 205, R = 175;
+  const rr = (el) => (R * (90 - el)) / 90;
+  const XY = (az, el) => [cx + rr(el) * Math.sin((az * Math.PI) / 180), cy - rr(el) * Math.cos((az * Math.PI) / 180)];
+  const muted = 'var(--muted)', line = 'var(--line)';
+  let s = `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Carta solar de ${p.key}">`;
+  // horizon silhouette
+  let hp = '';
+  for (let a = 0; a <= 360; a += SOL.paso_azimut) { const [x, y] = XY(a, horizonAt(hz, a % 360)); hp += `${hp ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `; }
+  for (let a = 360; a >= 0; a -= SOL.paso_azimut) { const [x, y] = XY(a, 0); hp += `L${x.toFixed(1)},${y.toFixed(1)} `; }
+  s += `<path d="${hp}Z" fill="var(--faint)" opacity="0.35" />`;
+  for (const el of [0, 15, 30, 45, 60, 75]) s += `<circle cx="${cx}" cy="${cy}" r="${rr(el)}" fill="none" stroke="${line}" />` + (el ? `<text x="${cx + 3}" y="${cy - rr(el) + 11}" font-size="9" fill="${muted}">${el}°</text>` : '');
+  for (let a = 0; a < 360; a += 30) { const [x, y] = XY(a, 0); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${line}" />`; }
+  [['N', 0], ['E', 90], ['S', 180], ['O', 270]].forEach(([t, a]) => { const [x, y] = XY(a, -9); s += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${t}</text>`; });
+  const days = [[172, '21 jun', '#e0a12b'], [80, '21 mar / 23 sep', '#c4806a'], [355, '21 dic', '#6f6a9a']];
+  for (const [doy, lab, col] of days) {
+    let d = '';
+    for (let h = 4; h < 22; h += 1 / 12) { const q = sunLocal(doy, h); if (q.el <= 0) continue; const [x, y] = XY(q.az, q.el); d += `${d ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `; }
+    s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" />`;
+    for (let h = 6; h <= 21; h++) { const q = sunLocal(doy, h); if (q.el <= 0) continue; const [x, y] = XY(q.az, q.el); s += `<circle cx="${x}" cy="${y}" r="2.4" fill="${col}" />` + (doy === 172 && h % 2 === 0 ? `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="9" fill="${muted}">${h}h</text>` : ''); }
+  }
+  const cur = sunLocal(sunDoy, sunHour);
+  if (cur.el > 0) { const [x, y] = XY(cur.az, cur.el); s += `<circle cx="${x}" cy="${y}" r="7" fill="#f6c343" stroke="var(--ink)" stroke-width="1.5" />`; }
+  s += `</svg>`;
+  $('#carta').innerHTML = s;
+  $('#carta-cap').textContent = `Carta solar de ${p.key}, vista desde ${nf(H.cota)} m. Centro: cenit; borde: horizonte astronómico. Líneas: 21 de junio (arriba), equinoccio y 21 de diciembre; puntos cada hora oficial. El círculo amarillo es el sol del visor (${dateLabel(sunDoy)}, ${hourLabel(sunHour)}).`;
+  const stats = days.map(([doy, lab]) => ({ lab, ...sunHours(hz, doy) }));
+  $('#sol-stats').innerHTML = `<p class="label">${p.key} · ${useName(p)}</p>` + stats.map((t) =>
+    `<div><p class="v">${nf(t.hours, 1)} h <small>de ${nf(t.astro, 1)} posibles</small></p><p class="s">Sol directo el ${t.lab}${t.first != null ? `, de ${hourLabel(t.first)} a ${hourLabel(t.last)}` : ''}</p></div>`).join('')
+    + `<p class="s">El relieve le quita ${nf(stats[2].astro - stats[2].hours, 1)} h de sol el 21 de diciembre y ${nf(stats[0].astro - stats[0].hours, 1)} h el 21 de junio.</p>`;
+  const ids = Object.keys(SOL.parcelas).filter((id) => byId[id] && USES[byId[id].uso]?.lucr && byId[id].uso !== 'zona_libre_privada').sort(cmpId);
+  const rows = ids.map((id) => ({ id, h: sunHours(SOL.parcelas[id].horizonte, 355) }));
+  $('#sol-bars').innerHTML = `<p class="label">Horas de sol directo el 21 de diciembre, por manzana</p>` + rows.map((r) =>
+    `<div class="bar"><div class="n"><b>${r.id}</b><span>${useName(byId[r.id])}</span></div><div class="track"><div class="fill" style="width:${((100 * r.h.hours) / r.h.astro).toFixed(1)}%"></div></div><div class="val">${nf(r.h.hours, 1)} de ${nf(r.h.astro, 1)} h</div></div>`).join('');
+}
+
+/* ---------- climate ---------- */
+let roseSeason = 'ano';
+function renderRose() {
+  const { S } = roseData(roseSeason);
+  const W = 340, c = 170, R = 135;
+  const tot = S.map((cls) => cls.reduce((a, b) => a + b, 0)), max = Math.max(...tot);
+  const step = max > 16 ? 5 : max > 8 ? 4 : 2, top = Math.ceil(max / step) * step;
+  const muted = 'var(--muted)';
+  let s = `<svg viewBox="0 0 ${W} ${W + 30}" role="img" aria-label="Rosa de los vientos">`;
+  for (let v = step; v <= top; v += step) s += `<circle cx="${c}" cy="${c}" r="${(R * v) / top}" fill="none" stroke="var(--line)" /><text x="${c + 3}" y="${c - (R * v) / top + 11}" font-size="9" fill="${muted}">${v} %</text>`;
+  S.forEach((cls, i) => {
+    let r0 = 0;
+    cls.forEach((v, b) => {
+      const r1 = r0 + (R * v) / top, a0 = ((i * 22.5 - 9 - 90) * Math.PI) / 180, a1 = ((i * 22.5 + 9 - 90) * Math.PI) / 180;
+      const P = (r, a) => `${(c + r * Math.cos(a)).toFixed(1)},${(c + r * Math.sin(a)).toFixed(1)}`;
+      s += `<path d="M${P(r0, a0)} L${P(r1, a0)} A${r1},${r1} 0 0 1 ${P(r1, a1)} L${P(r0, a1)} A${r0},${r0} 0 0 0 ${P(r0, a0)} Z" fill="${ROSE_COLORS[b]}" stroke="var(--bg)" stroke-width="0.6" />`;
+      r0 = r1;
+    });
+  });
+  CL.sectores.forEach((t, i) => { if (i % 2) return; const a = ((i * 22.5 - 90) * Math.PI) / 180; s += `<text x="${c + (R + 16) * Math.cos(a)}" y="${c + (R + 16) * Math.sin(a) + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${t}</text>`; });
+  CL.clases_viento.forEach((t, b) => { s += `<rect x="${12 + b * 82}" y="${W + 8}" width="11" height="11" rx="2" fill="${ROSE_COLORS[b]}" /><text x="${27 + b * 82}" y="${W + 18}" font-size="10" fill="${muted}">${t} km/h</text>`; });
+  s += `</svg>`;
+  $('#rosa').innerHTML = s;
+  const order = tot.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+  $('#rosa-cap').textContent = `Porcentaje de horas en que el viento sopla desde cada dirección, por velocidad a 10 m. Más frecuentes: ${CL.sectores[order[0][1]]} (${nf(order[0][0], 1)} %), ${CL.sectores[order[1][1]]} (${nf(order[1][0], 1)} %) y ${CL.sectores[order[2][1]]} (${nf(order[2][0], 1)} %).`;
+  document.querySelectorAll('[data-est]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.est === roseSeason)));
+}
+function renderClimate() {
+  const A = CL.anual, M = CL.mensual;
+  const K = [[`${nf(A.tmedia, 1)} °C`, 'temperatura media'], [`${nf(A.lluvia_mm)} mm`, 'lluvia al año'], [`${nf(A.dias_mas_30)}`, 'días al año por encima de 30 °C'], [`${nf(A.viento_medio_kmh, 1)} km/h`, 'viento medio a 10 m']];
+  if (A.dias_viento_caliente != null) K.push([`${nf(A.dias_viento_caliente, 1)}`, `días al año de ${A.nombre_viento_caliente} (aprox.)`]);
+  $('#clima-kpis').style.gridTemplateColumns = `repeat(${K.length}, minmax(0, 1fr))`;
+  $('#clima-kpis').innerHTML = K.map(([v, t]) => `<div><p class="v">${v}</p><p class="s">${t}</p></div>`).join('');
+  const { S } = roseData('ano');
+  const tot = S.map((cls) => cls.reduce((a, b) => a + b, 0));
+  const ord = tot.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+  const NAMES = ['norte', 'nornordeste', 'nordeste', 'estenordeste', 'este', 'estesudeste', 'sudeste', 'sursudeste', 'sur', 'sursudoeste', 'sudoeste', 'oestesudoeste', 'oeste', 'oestenoroeste', 'noroeste', 'nornoroeste'];
+  $('#clima-h').textContent = TX.clima_titulo || `Viento del ${NAMES[ord[0][1]]} y del ${NAMES[ord[1][1]]}`;
+  $('#clima-texto').textContent = `El viento sopla sobre todo del ${NAMES[ord[0][1]]} (${nf(ord[0][0])} % de las horas) y del ${NAMES[ord[1][1]]} (${nf(ord[1][0])} %). Hay ${nf(A.dias_mas_30)} días al año por encima de 30 °C y llueven ${nf(A.lluvia_mm)} mm al año. ${TX.clima_texto || ''}`.trim();
+  $('#clima-fuente').textContent = `Datos horarios de ${CL.anios[0]} a ${CL.anios[1]} del reanálisis ERA5 en la celda del sector. Describen bien el régimen general, pero suavizan las brisas locales.`;
+  // climograph
+  const W = 560, Hh = 260, pl = 40, pr = 40, pt = 14, pb = 30, bw = (W - pl - pr) / 12;
+  const tmax = Math.ceil(Math.max(...M.map((m) => m.tmax)) / 5) * 5 + 5, rmax = Math.ceil(Math.max(...M.map((m) => m.lluvia_mm)) / 20) * 20;
+  const yT = (t) => pt + (1 - t / tmax) * (Hh - pt - pb), yR = (r) => pt + (1 - r / rmax) * (Hh - pt - pb);
+  let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Climograma">`;
+  for (let t = 0; t <= tmax; t += 10) s += `<line x1="${pl}" x2="${W - pr}" y1="${yT(t)}" y2="${yT(t)}" stroke="var(--line)" /><text x="${pl - 6}" y="${yT(t) + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${t}°</text>`;
+  for (let r = 0; r <= rmax; r += rmax / 4) s += `<text x="${W - pr + 6}" y="${yR(r) + 4}" font-size="10" fill="var(--muted)">${nf(r)}</text>`;
+  s += `<text x="${W - pr + 6}" y="${pt - 2}" font-size="9" fill="var(--muted)">mm</text>`;
+  M.forEach((m, i) => { const x = pl + i * bw; s += `<rect x="${x + bw * 0.2}" y="${yR(m.lluvia_mm)}" width="${bw * 0.6}" height="${yR(0) - yR(m.lluvia_mm)}" fill="var(--accent)" opacity="0.28" rx="2" /><text x="${x + bw / 2}" y="${Hh - 10}" text-anchor="middle" font-size="10" fill="var(--muted)">${MONTHS[i][0].toUpperCase()}</text>`; });
+  const line = (key, col) => { const d = M.map((m, i) => `${i ? 'L' : 'M'}${(pl + i * bw + bw / 2).toFixed(1)},${yT(m[key]).toFixed(1)}`).join(' '); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" />` + M.map((m, i) => `<circle cx="${pl + i * bw + bw / 2}" cy="${yT(m[key])}" r="3" fill="${col}" />`).join(''); };
+  s += line('tmax', '#d9763e') + line('tmin', '#3e7fa3');
+  const j = M[7];
+  s += `<text x="${pl + 7 * bw + bw / 2}" y="${yT(j.tmax) - 9}" text-anchor="middle" font-size="10" fill="var(--ink)">${nf(j.tmax, 1)}°</text>`;
+  s += `<text x="${pl + 0 * bw + bw / 2}" y="${yT(M[0].tmin) + 16}" text-anchor="middle" font-size="10" fill="var(--ink)">${nf(M[0].tmin, 1)}°</text></svg>`;
+  $('#climograma').innerHTML = s;
+  renderRose();
+}
+
+/* ---------- constraints ---------- */
+function fillTx(t, C) {
+  return String(t || '').replace(/\{([a-z0-9_.]+)(?::(\d))?\}/gi, (m, k, d) => {
+    const src = k.startsWith('g.') ? G : C, v = src[k.replace(/^g\./, '')];
+    return v == null ? '—' : typeof v === 'number' ? nf(v, d ? +d : 0) : v;
+  });
+}
+function renderAfecciones() {
+  const C = AF.comprobaciones[escenario] || {};
+  const items = TX.afecciones || [];
+  $('#af-intro').textContent = TX.afecciones_intro || '';
+  $('#af-list').innerHTML = items.map((it) => `<div class="af-item"><span class="sw" style="background:${it.color || '#8a8f98'}"></span><div><h3>${it.titulo}</h3><p>${(it.estado || []).map((e) => `<span class="state ${e.tipo === 'ok' ? 'ok' : 'pend'}">${e.texto}</span>`).join('')}${fillTx(it.texto, C)}</p></div></div>`).join('');
+}
+
+/* ---------- views section ---------- */
+function renderViews() {
+  const st = viewStats(threshold);
+  $('#umbral-v').textContent = `${threshold}°`;
+  if (HAY_MAR && HAY_VIV) {
+  $('#umbral-v').textContent = `${threshold}°`;
+  $('#vistas-pct').textContent = `${nf(st.pct)} %`;
+  $('#vistas-pct-t').textContent = `de las ${nf(st.viv)} viviendas encajadas ven al menos ${threshold}° de mar desde su fachada (${nf(st.ok)} viviendas).`;
+  $('#vistas-bars').innerHTML = Object.keys(st.per).sort(cmpId).map((id) => {
+    const s = st.per[id], p = byId[id], pct = (100 * s.ok) / s.viv;
+    return `<div class="bar"><div class="n"><b>${id}</b><span>${useName(p)}</span></div><div class="track"><div class="fill" style="width:${pct.toFixed(1)}%"></div></div><div class="val">${nf(s.ok)} de ${nf(s.viv)}</div></div>`;
+  }).join('');
+  }
+  renderCard(); renderTable(); renderPlotTables();
+}
+
+/* plot tables: sea on the ground per floor, sun on the ground */
+function renderPlotTables() {
+  const ids = [...new Map(Object.values(GRID).map((g) => [g, g.ids[0]])).values()].filter((id) => byId[id])
+    .sort((a, b) => (USES[byId[b].uso]?.lucr ? 1 : 0) - (USES[byId[a].uso]?.lucr ? 1 : 0) || cmpId(a, b));
+  $('#pmar-label').textContent = `Superficie de cada parcela desde la que se ven al menos ${threshold}° de mar`;
+  const bar = (pct) => `<span class="cell-bar"><i style="width:${pct.toFixed(0)}%"></i></span>${nf(pct)} %`;
+  $('#pmar').innerHTML = `<thead><tr><th>Parcela</th><th>Uso</th><th>Planta baja</th><th>Planta 1</th><th>Planta 2</th><th>Máximo P2</th></tr></thead><tbody>` +
+    ids.map((id) => {
+      const s = [0, 1, 2].map((h) => gridStats(id, 'mar', h, threshold));
+      return `<tr data-id="${id}" class="${selected && selected.ids.includes(id) ? 'sel' : ''}"><td>${GRID[id].ids.join(' + ')}</td><td>${USES[byId[id].uso]?.name || useName(byId[id])}</td>${s.map((q) => `<td>${bar(q.pct)}</td>`).join('')}<td>${nf(s[2].max)}°</td></tr>`;
+    }).join('') + '</tbody>';
+  $('#psol').innerHTML = `<thead><tr><th>Parcela</th><th>Uso</th><th>21 dic: mín.</th><th>media</th><th>máx.</th><th>21 jun: media</th><th>Media anual</th></tr></thead><tbody>` +
+    ids.map((id) => {
+      const d = gridStats(id, 'dic', 0), j = gridStats(id, 'jun', 0), a = gridStats(id, 'ano', 0);
+      return `<tr data-id="${id}" class="${selected && selected.ids.includes(id) ? 'sel' : ''}"><td>${GRID[id].ids.join(' + ')}</td><td>${USES[byId[id].uso]?.name || useName(byId[id])}</td><td>${nf(d.min, 1)} h</td><td>${nf(d.mean, 1)} h</td><td>${nf(d.max, 1)} h</td><td>${nf(j.mean, 1)} h</td><td>${nf(a.mean, 1)} h/día</td></tr>`;
+    }).join('') + '</tbody>';
+}
+['#pmar', '#psol'].forEach((s) => $(s).addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) { pickPoint = null; select(byId[tr.dataset.id]); } }));
+
+function renderProfile() {
+  if (!PF) { const f = $('#perfil'); if (f) f.closest('figure').hidden = true; return; }
+  const d = PF.d, z = PF.z, W = 820, H = 270, padL = 44, padR = 16, padT = 16, padB = 34;
+  const dmin = d[0], dmax = d[d.length - 1], zmaxP = Math.max(...z) + 25;
+  const X = (v) => padL + ((v - dmin) / (dmax - dmin)) * (W - padL - padR);
+  const Y = (v) => padT + (1 - (v + 5) / (zmaxP + 5)) * (H - padT - padB);
+  const ink = 'var(--ink)', muted = 'var(--muted)', line = 'var(--line)';
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Perfil del terreno desde el sector hasta el mar">`;
+  for (let e = 0; e <= zmaxP; e += 50) s += `<line x1="${padL}" x2="${W - padR}" y1="${Y(e)}" y2="${Y(e)}" stroke="${line}" /><text x="${padL - 6}" y="${Y(e) + 4}" text-anchor="end" font-size="11" fill="${muted}">${e}</text>`;
+  const tick = dmax - dmin < 1500 ? 100 : 500;
+  for (let k = Math.ceil(dmin / tick) * tick; k <= dmax; k += tick) s += `<text x="${X(k)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="${muted}">${tick < 500 ? nf(k) + ' m' : nf(k / 1000, 1) + ' km'}</text>`;
+  const coast = PF.costa_d ?? dmax;
+  s += `<rect x="${X(coast)}" y="${Y(0)}" width="${X(dmax) - X(coast)}" height="${Y(-5) - Y(0)}" fill="var(--sea)" />`;
+  let area = `M${X(dmin)},${Y(-5)} ` + d.map((v, i) => `L${X(v).toFixed(1)},${Y(Math.max(z[i], 0)).toFixed(1)}`).join(' ') + ` L${X(dmax)},${Y(-5)} Z`;
+  s += `<path d="${area}" fill="var(--surface)" stroke="${muted}" stroke-width="1" />`;
+  // sector segment, coloured by sea view
+  for (let i = 0; i < d.length - 1; i++) if (PF.en_sector[i]) s += `<line x1="${X(d[i])}" x2="${X(d[i + 1])}" y1="${Y(z[i])}" y2="${Y(z[i + 1])}" stroke="${PF.ve_mar[i] ? 'var(--accent)' : 'var(--warn)'}" stroke-width="5" stroke-linecap="round" />`;
+  const sight = (o, ok) => {
+    const sl = (o.obst_z - o.z) / (o.obst_d - o.d);
+    if (ok) {
+      const dEnd = Math.min(dmax, o.d + (0 - o.z) / sl);
+      return `<line x1="${X(o.d)}" y1="${Y(o.z)}" x2="${X(dEnd)}" y2="${Y(o.z + sl * (dEnd - o.d))}" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="1.5" />`;
+    }
+    return `<line x1="${X(o.d)}" y1="${Y(o.z)}" x2="${X(o.obst_d)}" y2="${Y(o.obst_z)}" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="1.5" /><circle cx="${X(o.obst_d)}" cy="${Y(o.obst_z)}" r="4" fill="var(--warn)" />`;
+  };
+  s += sight(PF.alto, true);
+  s += `<circle cx="${X(PF.alto.d)}" cy="${Y(PF.alto.z)}" r="5" fill="var(--accent)" />`;
+  if (PF.bajo) {
+    s += sight(PF.bajo, false);
+    s += `<circle cx="${X(PF.bajo.d)}" cy="${Y(PF.bajo.z)}" r="5" fill="var(--warn)" />`;
+    s += `<text x="${X(PF.bajo.obst_d)}" y="${Y(PF.bajo.obst_z) - 10}" text-anchor="middle" font-size="11" fill="${muted}">${nf(PF.bajo.obst_z)} m</text>`;
+  }
+  const sx = d.filter((v, i) => PF.en_sector[i]);
+  const midS = (Math.min(...sx) + Math.max(...sx)) / 2;
+  s += `<text x="${X(midS)}" y="${padT + 8}" text-anchor="middle" font-size="12" font-weight="600" fill="${ink}">${TX.nombre}</text>`;
+  s += `<text x="${X(PF.alto.obst_d)}" y="${Y(PF.alto.obst_z) - 10}" text-anchor="middle" font-size="11" fill="${muted}">${nf(PF.alto.obst_z)} m</text>`;
+  s += `<text x="${(X(coast) + X(dmax)) / 2}" y="${Y(0) - 8}" text-anchor="middle" font-size="12" fill="${muted}">Mar</text>`;
+  s += `<text x="${padL}" y="${padT - 4}" font-size="11" fill="${muted}">m</text></svg>`;
+  $('#perfil').innerHTML = s;
+  $('#perfil-cap').textContent = `Perfil del terreno en dirección ${nf(PF.azimut)}° (hacia el ${['norte', 'nordeste', 'este', 'sudeste', 'sur', 'sudoeste', 'oeste', 'noroeste'][Math.round(PF.azimut / 45) % 8]}) desde el punto del sector con más mar visible. Tramo azul: se ve el mar desde la planta 2.${PF.bajo ? ' Tramo naranja: la loma intermedia lo tapa.' : ''} Escala vertical exagerada.`;
+  const st = viewStats(threshold);
+  const best = Math.max(...E.mapa_vistas.grados.filter((v) => v != null));
+  $('#vistas-texto').textContent = `Desde el punto del sector con más vista se ven hasta ${nf(best)}° de mar. ${TX.vistas || ''}${st.viv ? ` Con un mínimo de ${threshold}°, la tienen ${nf(st.ok)} de las ${nf(st.viv)} viviendas del escenario.` : ''}`;
+}
+
+/* ---------- table ---------- */
+function renderTable() {
+  const st = viewStats(threshold);
+  const main = parcels.filter((p) => USES[p.uso]?.lucr && p.uso !== 'zona_libre_privada').sort((a, b) => cmpId(a.ids[0], b.ids[0]));
+  const tb = $('#tabla tbody');
+  tb.innerHTML = main.map((p) => {
+    const s = st.per[p.ids.join(',')] || st.per[p.ids[0]];
+    const sw = `<span class="dot" style="background:${USES[p.uso]?.color || '#ccc'}"></span>`;
+    return `<tr data-id="${p.ids[0]}" class="${selected === p ? 'sel' : ''}"><td>${sw}${p.key}</td><td>${p.ordenanza || USES[p.uso]?.name || ''}</td><td>${nf(p.superficie_m2)}</td><td>${nf(p.techo_m2t)}</td><td>${p.viviendas ? nf(p.viviendas) : '—'}</td><td>${p.cota_min != null ? `${nf(p.cota_min)}–${nf(p.cota_max)}` : '—'}</td><td>${p.pendiente_media_pct != null ? nf(p.pendiente_media_pct) + ' %' : '—'}</td><td>${s && HAY_MAR ? `${nf(s.ok)} de ${nf(s.viv)}` : '—'}</td></tr>`;
+  }).join('') + [['equipamiento', 'Equipamientos públicos'], ['zona_libre_privada', 'Zonas libres privadas'], ['zona_verde', 'Espacios libres públicos'], ['viario_y_cauce', 'Viario y otros']].filter(([u]) => parcels.some((p) => p.uso === u)).map(([u, n]) => {
+    const ps = parcels.filter((p) => p.uso === u), a = ps.reduce((x, p) => x + (p.superficie_m2 || 0), 0), t = ps.reduce((x, p) => x + (p.techo_m2t || 0), 0);
+    return `<tr class="sub"><td><span class="dot" style="background:${USES[u]?.color || '#ccc'}"></span>${n}</td><td>${ps.length > 1 ? ps.length + ' parcelas' : ''}</td><td>${nf(a)}</td><td>${t ? nf(t) : '—'}</td><td>—</td><td></td><td></td><td></td></tr>`;
+  }).join('');
+  const lsum = lucr.reduce((a, p) => a + p.superficie_m2, 0);
+  $('#tabla tfoot').innerHTML = `<tr><td>Total lucrativo</td><td></td><td>${nf(lsum)}</td><td>${nf(lucr.reduce((a, p) => a + p.techo_m2t, 0))}</td><td>${nf(lucr.reduce((a, p) => a + (p.viviendas || 0), 0))}</td><td></td><td></td><td>${HAY_MAR ? `${nf(st.ok)} de ${nf(st.viv)}` : '—'}</td></tr>`;
+}
+$('#tabla tbody').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) select(byId[tr.dataset.id]); });
+
+/* ---------- cost ---------- */
+function renderCost() {
+  const total = val(U.coste_total_eur);
+  if (!total) { $('#coste').hidden = true; return; }
+  const items = Object.entries(U.partidas_eur || {}).map(([k, v]) => {
+    const o = v && typeof v === 'object' ? v : { valor: v };
+    return [o.nombre || k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()), +o.valor, !!o.destacar];
+  }).sort((a, b) => b[1] - a[1]);
+  const max = items.length ? items[0][1] : 1;
+  $('#coste-bars').innerHTML = items.length ? `<p class="label">${U.etiqueta || 'Estudio económico-financiero'} · ${nf(total / 1e6, 2)} M€</p>` + items.map(([n, v, hi]) =>
+    `<div class="bar"><div class="n">${n}</div><div class="track"><div class="fill ${hi ? '' : 'muted'}" style="width:${((100 * v) / max).toFixed(1)}%"></div></div><div class="val">${nf(v / 1e6, 2)} M€</div></div>`).join('') : '';
+  $('#money').innerHTML = [[`${nf(total / totViv)} €`, 'por vivienda'], [`${nf(total / techo)} €`, 'por m² de techo'], [`${nf(total / sup)} €`, 'por m² de suelo del sector']]
+    .map(([v, t]) => `<div><p class="v">${v}</p><p class="s">${t}, cargas de urbanización</p></div>`).join('');
+  $('#coste-texto').textContent = TX.coste_texto || `El planeamiento estima ${nf(total / 1e6, 2)} M€ de cargas de urbanización, ${nf(total / techo)} €/m²t.`;
+}
+
+const DEFAULT_LIMITS = [
+  'Los volúmenes comprueban capacidad y vistas. No son un proyecto: ocupación, separaciones y alturas hay que contrastarlas con las ordenanzas.',
+  'El terreno es el actual (MDT del IGN), sin los movimientos de tierras que prevea la urbanización.',
+  'Las vistas y las horas de sol solo tienen en cuenta el relieve (MDT de 5 m), sin edificios ni arbolado. Las sombras en vivo del visor sí incluyen los volúmenes.',
+  'El clima sale de un reanálisis (ERA5) con celdas de varios kilómetros: sirve para el régimen de vientos y temperaturas, no para el microclima de cada ladera.',
+  'Las afecciones se han medido sobre los planos del planeamiento, no sobre la cartografía oficial de cada organismo.',
+];
+function renderMethod() {
+  const steps = (TX.metodo || []).map((s) => (Array.isArray(s) ? s : [s.titulo, s.texto]));
+  $('#pasos').innerHTML = steps.map(([a, b]) => `<li><div><b>${a}</b><p>${fillTx(b, {})}</p></div></li>`).join('');
+  $('#limites').innerHTML = (TX.limites && TX.limites.length ? TX.limites : DEFAULT_LIMITS).map((l) => `<li>${fillTx(l, {})}</li>`).join('');
+  const items = Object.values(F.fuentes || {}).map((s) => {
+    const ti = s.titulo && !/[«"“]/.test(s.titulo) && s.medio ? `«${s.titulo}»` : s.titulo;
+    const ex = s.expediente && !/PENDIENTE/.test(s.expediente) ? `. ${s.expediente}` : '';
+    const t = [s.medio, ti].filter(Boolean).join(', ') + (s.autor ? ` (${s.autor})` : '') + ex;
+    return /^https?:/.test(s.url || '') ? `<a href="${s.url}" target="_blank" rel="noopener">${t}</a>` : t;
+  });
+  items.push('IGN: MDT de 5 m (servicio WCS) y ortofoto PNOA de máxima actualidad (servicio WMS).', `ERA5 (Copernicus/ECMWF), datos horarios ${CL.anios[0]}-${CL.anios[1]}, a través de Open-Meteo.`);
+  $('#fuentes').innerHTML = items.map((i) => `<li>${i}</li>`).join('');
+}
+
+/* ---------- scenario cards (live numbers for both scenarios) ---------- */
+function buildScenarioCards() {
+  const box = $('#scen');
+  box.hidden = E.escenarios.length < 2;
+  box.innerHTML = E.escenarios.map((s, i) => `<label class="scen-card" for="esc-${s.id}"><input type="radio" name="escenario" id="esc-${s.id}" value="${s.id}"${i ? '' : ' checked'}>
+    <span class="scen-t">${s.nombre}</span><span class="scen-s" id="esc-${s.id}-s"></span><span class="scen-n"><b id="esc-${s.id}-n"></b><span id="esc-${s.id}-u"></span></span></label>`).join('');
+  box.querySelectorAll('input').forEach((r) => r.addEventListener('change', (e) => setEscenario(e.target.value)));
+}
+function renderScenarios() {
+  for (const s of E.escenarios) {
+    const vols = s.volumenes, st = viewStats(threshold, vols);
+    const res = vols.filter((v) => v.viviendas && !isHouse(v));
+    const pl = Math.max(1, ...(res.length ? res : vols).map((v) => v.plantas));
+    const foot = vols.reduce((a, v) => a + Math.abs(area(v.anillo)), 0);
+    $(`#esc-${s.id}-s`).textContent = `${pl === 1 ? 'PB' : 'PB+' + (pl - 1)} · ${nf(vols.length)} volúmenes · ${nf(foot / 1000, 1)} mil m² de huella`;
+    $(`#esc-${s.id}-n`).textContent = nf(HAY_MAR ? st.ok : st.viv);
+    $(`#esc-${s.id}-u`).textContent = HAY_MAR ? `de ${nf(st.viv)} viviendas ven ${threshold}° de mar o más` : 'viviendas encajadas';
+  }
+}
+
+/* ---------- page set-up from the data ---------- */
+function setupPage() {
+  document.querySelectorAll('[data-cam]').forEach((b) => (b.textContent = CAM[b.dataset.cam].nombre));
+  $('#umbral').max = RAMP_MAX; $('#umbral').value = threshold;
+  $('#lyr-zonas-t').textContent = TX.zonificacion || 'Zonificación';
+  $('#lyr-afec-t').textContent = TX.capa_afecciones || 'Afecciones';
+  $('#lyr-afec-row').hidden = !(AF.zonas.length || AF.limites.length);
+  $('#lyr-extra').innerHTML = (AF.extra || []).map((L) => `<label class="switch" for="lyr-x-${L.clave}">${L.nombre} <input type="checkbox" id="lyr-x-${L.clave}"></label>`).join('');
+  (AF.extra || []).forEach((L) => $(`#lyr-x-${L.clave}`).addEventListener('change', () => { drawOverlay(); renderLegend(); }));
+  if (TX.cuadro_antetitulo) $('#cuadro-eyebrow').textContent = TX.cuadro_antetitulo;
+  if (!parcels.some((p) => USES[p.uso]?.lucr && p.techo_m2t)) $('#cuadro').hidden = true;
+  if (!HAY_VIV) { $('.bigstat').hidden = true; $('#vistas-bars').hidden = true; $('#scen').hidden = true; }
+  $('#cuadro-intro').textContent = TX.cuadro_intro || 'Superficies, techo y viviendas del cuadro del plano de zonificación. Las cotas y pendientes salen del terreno actual. La última columna sale del encaje del escenario elegido y depende del mínimo de vistas.';
+  if (!HAY_MAR) {
+    for (const sel of ['#vistas']) $(sel).hidden = true;
+    document.querySelectorAll('#mapa option[value="p_mar"], #mapa option[value="mar"]').forEach((o) => o.remove());
+    $('#col-mar').closest('label').hidden = true;
+  }
+  if (!(TX.afecciones || []).length) $('#afecciones').hidden = true;
+  if (!val(U.coste_total_eur)) $('#coste').hidden = true;
+  document.querySelectorAll('.secnav-links a').forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t && t.hidden) a.hidden = true; });
+}
+buildScenarioCards();
+setupPage();
+
+$('#legend-toggle').addEventListener('click', (e) => {
+  const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  $('#legend').hidden = !open;
+});
+
+if (matchMedia('(max-width: 700px)').matches) $('#legend-toggle').click();
+
+/* ---------- panel tabs ---------- */
+const TABS = ['capas', 'sol', 'manzana'];
+function showTab(name) {
+  TABS.forEach((t) => {
+    const on = t === name;
+    $(`#tab-${t}`).setAttribute('aria-selected', String(on));
+    $(`#tab-${t}`).tabIndex = on ? 0 : -1;
+    $(`#pane-${t}`).hidden = !on;
+  });
+}
+TABS.forEach((t, i) => {
+  $(`#tab-${t}`).addEventListener('click', () => showTab(t));
+  $(`#tab-${t}`).addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+    showTab(n); $(`#tab-${n}`).focus();
+  });
+});
+
+/* ---------- section nav: highlight the section in view ---------- */
+{
+  const links = [...document.querySelectorAll('.secnav-links a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const spy = () => {
+    const y = 120;
+    let cur = -1;
+    secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= y) cur = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', String(i === cur)));
+  };
+  addEventListener('scroll', spy, { passive: true });
+  spy();
+}
+
+/* ---------- wiring ---------- */
+$('#umbral').addEventListener('input', (e) => { threshold = +e.target.value; renderViews(); renderProfile(); renderScenarios(); });
+function setEscenario(v) {
+  escenario = v;
+  $('#esc-nota').textContent = SCEN[v].nota || '';
+  if (volGroup) {
+    scene.remove(volGroup);
+    volGroup.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.dispose) o.material.dispose(); });
+    volMeshes.length = 0;
+    buildVolumes(); paintVolumes();
+    volGroup.visible = $('#lyr-vol').checked;
+  }
+  renderViews(); renderProfile(); renderAfecciones();
+}
+['#lyr-zonas', '#lyr-afec', '#lyr-viento', '#mapa'].forEach((s) => $(s).addEventListener('change', () => { drawOverlay(); renderLegend(); }));
+document.querySelectorAll('input[name="altura"]').forEach((r) => r.addEventListener('change', (e) => {
+  altura = +e.target.value; drawOverlay(); renderLegend(); renderCard();
+  if (!$('#mapa').value.startsWith('p_')) { $('#mapa').value = 'p_mar'; drawOverlay(); renderLegend(); }
+}));
+$('#sol-dia').addEventListener('input', (e) => { sunDoy = +e.target.value; setSun(); });
+$('#sol-hora').addEventListener('input', (e) => { sunHour = +e.target.value; setSun(); });
+document.querySelectorAll('[data-doy]').forEach((b) => b.addEventListener('click', () => { sunDoy = +b.dataset.doy; $('#sol-dia').value = sunDoy; setSun(); }));
+document.querySelectorAll('[data-est]').forEach((b) => b.addEventListener('click', () => { roseSeason = b.dataset.est; renderRose(); }));
+$('#lyr-vol').addEventListener('change', (e) => volGroup && (volGroup.visible = e.target.checked));
+$('#lyr-tags').addEventListener('change', placeTags);
+document.querySelectorAll('input[name="color"]').forEach((r) => r.addEventListener('change', (e) => { colorMode = e.target.value; paintVolumes(); renderLegend(); }));
+document.querySelectorAll('[data-cam]').forEach((b) => b.addEventListener('click', () => goCam(b.dataset.cam)));
+const themeChange = () => { sceneColors(); if (overlayCanvas) drawOverlay(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeChange);
+new MutationObserver(themeChange).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+renderViews(); renderProfile(); renderCost(); renderMethod(); renderLegend(); renderClimate(); renderAfecciones(); setSun(); setEscenario(E.escenarios[0].id); renderScenarios();
+$('#tab-manzana-id').textContent = selected ? selected.key : '';
+
+init3D().catch((err) => { status.hidden = false; status.textContent = 'No se ha podido cargar el modelo 3D: ' + err.message; });
+</script>

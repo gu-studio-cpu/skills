@@ -1,0 +1,9 @@
+# masterplan-3d · desarrollado por Gu Studio · https://www.gu.studio
+numpy>=1.24
+scipy>=1.10
+shapely>=2.0
+pymupdf>=1.23
+pillow>=10.0
+matplotlib>=3.7
+pyyaml>=6.0
+pyproj>=3.5
