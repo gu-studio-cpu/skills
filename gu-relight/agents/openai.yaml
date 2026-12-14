@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gu Relight · Gu Studio"
+  short_description: "Convierte un render en un estudio de luz interactivo. Por Gu Studio"
+  default_prompt: "Usa $gu-relight para crear un visor de iluminación editable y autónomo a partir de este render."
+
+# gu-relight · desarrollado por Gu Studio · https://www.gu.studio
