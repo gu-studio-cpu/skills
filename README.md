@@ -23,8 +23,10 @@ cp -R skills/masterplan-3d ~/.claude/skills/
 cp -R skills/gu-relight ~/.claude/skills/
 ```
 
-**Claude.ai:** descarga el `.skill` de la última versión publicada (Releases) y
-súbelo en Ajustes → Capacidades → Skills.
+**Claude.ai:** descarga el `.skill` de la skill que quieras en Releases
+([masterplan-3d](https://github.com/gu-studio-cpu/skills/releases/tag/masterplan-3d-v1.0),
+[gu-relight](https://github.com/gu-studio-cpu/skills/releases/tag/gu-relight-v1.0))
+y súbelo en Ajustes → Capacidades → Skills.
 
 Cada skill explica en su `SKILL.md` lo que necesita (masterplan-3d: Python 3.9
 o superior e internet; los datos son públicos y sin registro. gu-relight:
